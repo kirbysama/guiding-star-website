@@ -183,7 +183,7 @@
     var FOCUS = {
       struggling: {
         planWord: "Confidence-building plan",
-        line: "For a student who is struggling & losing confidence \u2014 calm, step-by-step repair of gaps.",
+        line: "For a student who is struggling and losing confidence \u2014 patient, warm, and structured lessons that build confidence and a belief in their own potential.",
         topics: {
           elementary: [
             "Number sense & fact fluency \u2014 rebuilt without pressure",
