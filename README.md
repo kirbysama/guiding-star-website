@@ -13,6 +13,7 @@ Plain HTML/CSS/JS. No build step, no dependencies to install.
 | Home | [index.html](index.html) |
 | Services & rates | [services.html](services.html) |
 | Contact | [contact.html](contact.html) |
+| Client payment (unlisted, `noindex`) | [pay.html](pay.html) |
 | Not found | [404.html](404.html) |
 
 Styles live in [css/style.css](css/style.css) (fonts in [css/fonts.css](css/fonts.css),
@@ -58,6 +59,9 @@ unchanged from the Wix site.
 - **Text** — edit the HTML files directly. Prices are in
   [services.html](services.html); phone/email appear in each
   page's footer (search for `653` or `estella.guidingstar`).
+- **Payment page** — [pay.html](pay.html) is not in the main nav and is
+  `noindex`. Zelle/Venmo/PayPal destinations live in that file; update
+  them there if the accounts change.
 - **Photos** — replace files in `img/` keeping the same filenames, or point
   the `<img src>` at a new file.
 - **Gallery** — drop new photos into `img/gallery/` and add an entry to the

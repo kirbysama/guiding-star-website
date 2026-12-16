@@ -353,6 +353,80 @@ a{text-decoration:none;color:inherit}
   font-family:"Poppins",sans-serif;font-size:12px;line-height:17px;color:var(--teal);
   text-align:center;max-width:513px;margin:20px auto 0;
 }
+.svc-pay-note{
+  font-family:"DM Sans",sans-serif;font-size:16px;line-height:24px;color:var(--ink);
+  text-align:center;max-width:640px;margin:24px auto 0;padding:0 20px;
+}
+.svc-pay-note a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.svc-pay-note a:hover{color:var(--orange-text)}
+.svc-pay-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px auto 0;padding:0 20px}
+.btn-pay{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Poppins",sans-serif;font-size:16px;line-height:22px;
+  padding:11px 28px;border-radius:23px;border:1px solid var(--teal);
+  background:#fff;color:var(--teal);white-space:nowrap;
+}
+.btn-pay:hover{background:var(--pale)}
+.btn-pay-venmo{background:rgba(238,138,17,.92);border-color:#d97a0a;color:#111}
+.btn-pay-venmo:hover{background:var(--orange)}
+.svc-pay-alt{
+  font-family:"DM Sans",sans-serif;font-size:14px;line-height:20px;color:var(--ink);
+  text-align:center;margin:12px auto 0;padding:0 20px;
+}
+.svc-pay-alt a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.svc-pay-alt a:hover{color:var(--orange-text)}
+
+/* ---------- payment page (clients only; not in main nav) ---------- */
+.pay-section{padding:40px 20px 0}
+.pay-rows{max-width:856px;margin:31px auto 0;display:flex;flex-direction:column;gap:16px}
+.pay-row{
+  border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
+  background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;
+}
+.pay-row .pay-label{font-family:"DM Sans",sans-serif;font-size:18px;line-height:25px;color:var(--teal)}
+.pay-row .pay-price{font-family:"DM Sans",sans-serif;font-size:15px;line-height:22px;color:#000;text-align:right}
+.pay-row .pay-price strong{font-size:18px}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:31px auto 0}
+.pay-method{
+  border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
+  background:#fff;padding:24px;text-align:center;scroll-margin-top:24px;
+}
+.pay-method h3{font-family:"Poppins",sans-serif;font-size:20px;line-height:28px;color:var(--teal);margin:0}
+.pay-dest{
+  display:block;margin:14px 0;padding:10px;border:1px dashed var(--orange);background:#fff7ec;
+  font-family:"DM Sans",sans-serif;font-size:16px;line-height:22px;font-weight:700;color:var(--maroon);
+  overflow-wrap:anywhere;
+}
+a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
+.pay-method p{font-size:15px;line-height:23px;margin:0}
+.pay-memo{
+  background:var(--pale);border:1px solid var(--teal);max-width:856px;margin:36px auto 0;
+  padding:26px 24px;text-align:center;
+}
+.pay-memo h3{font-family:"Poppins",sans-serif;font-size:20px;line-height:28px;color:var(--teal);margin:0 0 10px}
+.pay-memo p{font-size:16px;line-height:24px;margin:0}
+.pay-memo code{background:#fff;border-radius:4px;padding:2px 6px;font-family:inherit;font-weight:700}
+.pay-steps{max-width:640px;margin:22px auto 0;padding-left:22px;font-size:16px;line-height:26px;color:var(--ink)}
+.pay-steps li{margin-bottom:4px}
+.pay-steps a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:860px){
+  .pay-section{padding-top:28px}
+  .pay-rows{margin-top:22px;gap:12px}
+  .pay-row{padding:14px 16px}
+  .pay-row .pay-label{font-size:4.8vw;line-height:1.45}
+  .pay-row .pay-price{font-size:4vw;line-height:1.45}
+  .pay-row .pay-price strong{font-size:4.8vw}
+  .pay-methods{grid-template-columns:1fr;margin-top:22px;gap:16px}
+  .pay-method h3{font-size:5.2vw}
+  .pay-method p{font-size:4.2vw;line-height:1.55}
+  .pay-dest{font-size:4.4vw}
+  .svc-pay-note{font-size:4.2vw;line-height:1.55}
+  .svc-pay-btns{flex-direction:column;align-items:stretch;gap:12px}
+  .btn-pay{font-size:4.4vw;padding:3.4vw 6vw}
+  .svc-pay-alt{font-size:3.8vw}
+  .pay-memo{margin-top:26px;padding:20px 16px}
+  .pay-memo p,.pay-steps{font-size:4.4vw;line-height:1.6}
+}
 
 /* ---------- contact page ---------- */
 .contact{padding:36px 0 157px}
