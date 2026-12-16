@@ -392,6 +392,7 @@ a{text-decoration:none;color:inherit}
   overflow-wrap:anywhere;
 }
 a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
+.pay-qr{width:180px;max-width:65%;height:auto;margin:2px auto 14px;border:1px solid var(--border-soft);border-radius:6px}
 .pay-method p{font-size:15px;line-height:23px;margin:0}
 .pay-memo{
   background:var(--pale);border:1px solid var(--teal);max-width:856px;margin:36px auto 0;
@@ -415,6 +416,7 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .pay-method h3{font-size:5.2vw}
   .pay-method p{font-size:4.2vw;line-height:1.55}
   .pay-dest{font-size:4.4vw}
+  .pay-qr{width:44vw}
   .svc-pay-note{font-size:4.2vw;line-height:1.55}
   .svc-pay-btns{flex-direction:column;align-items:stretch;gap:12px}
   .btn-pay{font-size:4.4vw;padding:3.4vw 6vw}
