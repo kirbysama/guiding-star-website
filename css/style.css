@@ -450,16 +450,6 @@ a{text-decoration:none;color:inherit}
 }
 .svc-pay-note a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .svc-pay-note a:hover{color:var(--orange-text)}
-.svc-pay-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px auto 0;padding:0 20px}
-.btn-pay{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-family:"Poppins",sans-serif;font-size:16px;line-height:22px;
-  padding:11px 28px;border-radius:23px;border:1px solid var(--teal);
-  background:#fff;color:var(--teal);white-space:nowrap;
-}
-.btn-pay:hover{background:var(--pale)}
-.btn-pay-venmo{background:rgba(238,138,17,.92);border-color:#d97a0a;color:#111}
-.btn-pay-venmo:hover{background:var(--orange)}
 /* ---------- payment page (clients only; not in main nav) ---------- */
 .pay-section{padding:40px 20px 0}
 .pay-section .svc-sub2{font-family:"Poppins",sans-serif;font-size:16px;line-height:22px;text-align:center;margin:15px 0 0;color:#000}
@@ -507,8 +497,6 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .pay-method p{font-size:4.2vw;line-height:1.55}
   .pay-dest{font-size:4.4vw}
   .svc-pay-note{font-size:4.2vw;line-height:1.55}
-  .svc-pay-btns{flex-direction:column;align-items:stretch;gap:12px}
-  .btn-pay{font-size:4.4vw;padding:3.4vw 6vw}
   .pay-memo{margin-top:26px;padding:20px 16px}
   .pay-memo p,.pay-steps{font-size:4.4vw;line-height:1.6}
 }
