@@ -70,6 +70,48 @@ unchanged from the Wix site.
   (`--teal`, `--orange`, `--pale`). Fonts are Poppins, DM Sans and Work Sans,
   bundled locally in `fonts/`.
 
+## Self-hosted server (Lenovo Y510P at home)
+
+The live domain **guidingstaracademy.org** (and `www`) is served from the
+Lenovo Y510P laptop running Ubuntu, through a Cloudflare Tunnel (a private,
+always-on connection from the laptop to Cloudflare — visitors reach the site
+at the domain, but no doors are opened on the home router).
+
+How it fits together, in plain terms:
+
+- The laptop holds a copy of this website folder at
+  `/home/alan/guiding-star-website`, kept as a *clone* (a synced copy) of the
+  GitHub repository.
+- A small program called Docker (software that runs isolated apps, like
+  separate sealed boxes on the same computer) runs a container named
+  `guiding-star` that serves those files on the laptop only
+  (`http://localhost:8081`). The site files are mounted live, so edits pulled
+  in appear on the website immediately — no restart needed.
+- The tunnel program (`cloudflared`, running as a system service named
+  `cloudflared`) forwards `guidingstaracademy.org` and
+  `www.guidingstaracademy.org` to that container. Its settings live in
+  `/etc/cloudflared/config.yml`.
+- Everything starts by itself after a reboot or power cut: Docker, the site
+  container (restart policy `unless-stopped`), the tunnel service, and
+  Tailscale. Sleep/hibernate are disabled on the laptop (`systemctl mask`
+  on the sleep targets).
+- The laptop's older Docker stack (Nextcloud on ports 80/8080/8443) is
+  separate and untouched.
+
+**Updating the live site:** download the newest saved copy of the website
+into the server folder — on the Y510P that command is
+`cd ~/guiding-star-website && git pull`. Changes appear on the live domain
+within seconds because the container reads the folder directly.
+
+**Checking the server:** `sudo systemctl status cloudflared` (the tunnel),
+`sudo docker ps` (the site container). Useful addresses if it ever goes
+down: the same site stays available at GitHub Pages
+(https://kirbysama.github.io/guiding-star-website/) as a backup, and on the
+home network at https://alan-y510p.tail2dab01.ts.net/ (tailnet devices only).
+
+Note: a temporary passwordless-admin file was used during setup and has been
+removed; admin commands on the Y510P again ask for its password.
+
 ## Reconstruction notes
 
 Recreated page-by-page from the Wix site (desktop 1440px and mobile 320/390px
