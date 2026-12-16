@@ -369,13 +369,6 @@ a{text-decoration:none;color:inherit}
 .btn-pay:hover{background:var(--pale)}
 .btn-pay-venmo{background:rgba(238,138,17,.92);border-color:#d97a0a;color:#111}
 .btn-pay-venmo:hover{background:var(--orange)}
-.svc-pay-alt{
-  font-family:"DM Sans",sans-serif;font-size:14px;line-height:20px;color:var(--ink);
-  text-align:center;margin:12px auto 0;padding:0 20px;
-}
-.svc-pay-alt a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.svc-pay-alt a:hover{color:var(--orange-text)}
-
 /* ---------- payment page (clients only; not in main nav) ---------- */
 .pay-section{padding:40px 20px 0}
 .pay-rows{max-width:856px;margin:31px auto 0;display:flex;flex-direction:column;gap:16px}
@@ -386,7 +379,7 @@ a{text-decoration:none;color:inherit}
 .pay-row .pay-label{font-family:"DM Sans",sans-serif;font-size:18px;line-height:25px;color:var(--teal)}
 .pay-row .pay-price{font-family:"DM Sans",sans-serif;font-size:15px;line-height:22px;color:#000;text-align:right}
 .pay-row .pay-price strong{font-size:18px}
-.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:31px auto 0}
+.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:856px;margin:31px auto 0}
 .pay-method{
   border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
   background:#fff;padding:24px;text-align:center;scroll-margin-top:24px;
@@ -423,7 +416,6 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .svc-pay-note{font-size:4.2vw;line-height:1.55}
   .svc-pay-btns{flex-direction:column;align-items:stretch;gap:12px}
   .btn-pay{font-size:4.4vw;padding:3.4vw 6vw}
-  .svc-pay-alt{font-size:3.8vw}
   .pay-memo{margin-top:26px;padding:20px 16px}
   .pay-memo p,.pay-steps{font-size:4.4vw;line-height:1.6}
 }

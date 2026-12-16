@@ -60,7 +60,7 @@ unchanged from the Wix site.
   [services.html](services.html); phone/email appear in each
   page's footer (search for `653` or `estella.guidingstar`).
 - **Payment page** — [pay.html](pay.html) is not in the main nav and is
-  `noindex`. Zelle/Venmo/PayPal destinations live in that file; update
+  `noindex`. Zelle/Venmo destinations live in that file; update
   them there if the accounts change.
 - **Photos** — replace files in `img/` keeping the same filenames, or point
   the `<img src>` at a new file.
