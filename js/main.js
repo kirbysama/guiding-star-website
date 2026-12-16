@@ -201,7 +201,7 @@
             "Study skills + special-education strategies that stick"
           ],
           testprep: [
-            "Core math gaps behind the score \u2014 repaired first",
+            "I strengthen the underlying skills first, so test prep builds on concepts the student truly understands",
             "Test-anxiety support with a calm, predictable routine",
             "A realistic score goal with weekly check-ins"
           ]
