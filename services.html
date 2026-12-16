@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Guiding Star Math Academy">
 <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -72,20 +72,89 @@
     </ul>
   </section>
 
+  <section class="svc-finder" id="plan-finder">
+    <div class="wrap">
+      <h2 class="svc-h3">Find the right fit for your child</h2>
+      <p class="sec-sub finder-sub">Tell us where your child is. We&rsquo;ll show the plan and exact rate &mdash; no surprises.</p>
+      <div class="finder-box">
+        <div class="finder-step">
+          <h3 class="finder-step-title"><span class="finder-num" aria-hidden="true">1</span><span id="pf-step1">Where is your child right now?</span></h3>
+          <p class="finder-step-sub">Pick the closest fit &mdash; you can talk through the details on the free consult.</p>
+          <div class="finder-audience" role="group" aria-labelledby="pf-step1">
+            <button type="button" class="finder-card" data-focus="struggling" aria-pressed="true">
+              <span class="finder-card-title">Struggling &amp; losing confidence</span>
+              <span class="finder-card-desc">Gaps feel bigger every week, homework ends in tears, or math anxiety is taking over.</span>
+              <span class="finder-tag">Special Ed &middot; Anxiety-aware support</span>
+            </button>
+            <button type="button" class="finder-card" data-focus="keeping" aria-pressed="false">
+              <span class="finder-card-title">Keeping up with school math (IM curriculum)</span>
+              <span class="finder-card-desc">Staying on pace with Illustrative Mathematics in class &mdash; and getting ahead before gaps grow.</span>
+              <span class="finder-tag">IM-aligned &middot; School pacing</span>
+            </button>
+            <button type="button" class="finder-card" data-focus="exam" aria-pressed="false">
+              <span class="finder-card-title">Preparing for an exam (SHSAT &middot; SAT &middot; ISEE)</span>
+              <span class="finder-card-desc">A focused plan for the test date: strategy, timed practice, and the math that actually shows up.</span>
+              <span class="finder-tag">SHSAT &middot; SAT &middot; ISEE &middot; SSAT &middot; ACT</span>
+            </button>
+          </div>
+        </div>
+        <div class="finder-step">
+          <h3 class="finder-step-title"><span class="finder-num" aria-hidden="true">2</span><span id="pf-step2">What grade level?</span></h3>
+          <p class="finder-step-sub">All rates are per 45-minute session, 1-on-1 online.</p>
+          <div class="finder-pills" role="group" aria-labelledby="pf-step2">
+            <button type="button" class="finder-pill" data-grade="elementary" aria-pressed="false">Elementary<small>K&ndash;5 &middot; $100/session</small></button>
+            <button type="button" class="finder-pill" data-grade="middle" aria-pressed="true">Middle School<small>Grades 6&ndash;8 &middot; $115/session</small></button>
+            <button type="button" class="finder-pill" data-grade="high" aria-pressed="false">High School<small>Grades 9&ndash;12 &middot; $135/session</small></button>
+            <button type="button" class="finder-pill" data-grade="testprep" aria-pressed="false">Test Prep &amp; AP<small>$150/session</small></button>
+          </div>
+        </div>
+        <div class="finder-step">
+          <h3 class="finder-step-title"><span class="finder-num" aria-hidden="true">3</span><span id="pf-step3">Single session, or a 10-session package?</span></h3>
+          <p class="finder-step-sub">Packages save $10 on every session &mdash; $100 total.</p>
+          <div class="finder-toggle" role="group" aria-labelledby="pf-step3">
+            <button type="button" data-pack="single" aria-pressed="true">Single session<small>Pay as you go</small></button>
+            <button type="button" data-pack="ten" aria-pressed="false">10-session package<small>Save $10 / session</small></button>
+          </div>
+          <p class="finder-note" id="pf-toggle-note">Start with one session &mdash; no commitment. Switch to a <strong>10-pack and save $10/session ($100 total)</strong> any time.</p>
+        </div>
+        <div class="finder-result" aria-live="polite" aria-atomic="true">
+          <div class="finder-result-main">
+            <p class="finder-kicker">Your plan</p>
+            <h3 id="pf-title">Confidence-building plan &middot; Middle School (6&ndash;8)</h3>
+            <p class="finder-focus-line" id="pf-focus-line">For a student who is struggling &amp; losing confidence &mdash; calm, step-by-step repair of gaps.</p>
+            <ul class="finder-topics" id="pf-topics">
+              <li>Fractions, ratios &amp; pre-algebra gaps filled calmly, one step at a time</li>
+              <li>IM Grades 6&ndash;8 topics re-taught at your child&rsquo;s pace</li>
+              <li>Homework support with encouragement, not pressure</li>
+            </ul>
+          </div>
+          <div class="finder-price">
+            <p class="finder-price-label" id="pf-price-label">Per 45-min session</p>
+            <p class="finder-price-big" id="pf-price-big"><sup>$</sup>115</p>
+            <p class="finder-price-sub" id="pf-price-sub">Single session &middot; Middle School (6&ndash;8)</p>
+            <p class="finder-save" id="pf-price-save" hidden>$100 saved on the package</p>
+            <a class="btn-consult finder-cta" id="pf-cta" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free 15-min consult</a>
+            <p class="finder-cta-sub">Free 15-minute consult &middot; No obligation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="svc-rates">
     <div class="wrap">
       <h2 class="svc-h3">Rates &amp; Packages</h2>
       <p class="svc-sub2">Per 45-minute session</p>
       <div class="rate-grid">
-        <div class="rate-card"><span class="r-label">Elementary</span><span class="r-price">$100</span></div>
-        <div class="rate-card"><span class="r-label">Middle School</span><span class="r-price">$115</span></div>
-        <div class="rate-card"><span class="r-label">High School</span><span class="r-price">$135</span></div>
-        <div class="rate-card"><span class="r-label">Test Prep &amp; AP</span><span class="r-price">$150</span></div>
+        <div class="rate-card"><span class="r-label">Elementary</span><span class="r-price">$100</span><span class="r-pack">10-session package: <strong>$90/session</strong> &middot; $900 total <span class="r-save">Save $100</span></span></div>
+        <div class="rate-card"><span class="r-label">Middle School</span><span class="r-price">$115</span><span class="r-pack">10-session package: <strong>$105/session</strong> &middot; $1,050 total <span class="r-save">Save $100</span></span></div>
+        <div class="rate-card"><span class="r-label">High School</span><span class="r-price">$135</span><span class="r-pack">10-session package: <strong>$125/session</strong> &middot; $1,250 total <span class="r-save">Save $100</span></span></div>
+        <div class="rate-card"><span class="r-label">Test Prep &amp; AP</span><span class="r-price">$150</span><span class="r-pack">10-session package: <strong>$140/session</strong> &middot; $1,400 total <span class="r-save">Save $100</span></span></div>
       </div>
       <p class="rate-note">60-minute sessions are also available upon request.&nbsp;</p>
       <div class="package">
         <span class="pkg-label">MOST POPULAR</span>
-        <h4>10-Package Session</h4>
+        <h4>10-Session Package</h4>
         <p>Save $10 per session ($100 off)</p>
       </div>
       <p class="svc-pay-note">Payment accepted by Zelle and Venmo. For booked sessions and packages:</p>

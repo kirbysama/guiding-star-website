@@ -175,6 +175,10 @@ a{text-decoration:none;color:inherit}
 .offer-item h3{font-family:"Poppins",sans-serif;font-weight:400;font-size:22px;line-height:31px;color:var(--teal);margin:44px 0 0}
 .offer-item p{font-size:18px;line-height:32.4px;margin:30px 0 0}
 
+.offer-finder-link{text-align:center;font-size:16px;line-height:24px;margin:36px 0 0}
+.offer-finder-link a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.offer-finder-link a:hover{color:var(--orange-text)}
+
 /* ---------- gallery ---------- */
 .gallery-sec{padding:40px 0 20px}
 .gallery-sec h2{color:#000;margin-top:14px}
@@ -324,11 +328,14 @@ a{text-decoration:none;color:inherit}
 .svc-rates .svc-sub2{font-family:"Poppins",sans-serif;font-size:16px;line-height:22px;text-align:center;margin:15px 0 0;color:#000}
 .rate-grid{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:1120px;margin:28px auto 0;gap:40px 48px}
 .rate-card{
-  height:61px;border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
-  background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 27px;box-sizing:border-box;
+  min-height:61px;border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
+  background:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:10px 27px;box-sizing:border-box;
 }
 .rate-card .r-label{font-family:"Poppins",sans-serif;font-size:18px;line-height:25px;color:var(--teal)}
 .rate-card .r-price{font-family:"Poppins",sans-serif;font-weight:600;font-size:18px;color:#000}
+.rate-card .r-pack{flex-basis:100%;font-size:13.5px;line-height:19px;color:var(--ink)}
+.rate-card .r-save{color:var(--orange-text);font-weight:700}
 .rate-note{font-family:"DM Sans",sans-serif;font-style:italic;font-size:13.5px;text-align:center;margin:39px 0 0}
 .package{
   position:relative;max-width:601px;margin:39px auto 0;border:2px solid var(--orange);border-radius:60px;
@@ -341,6 +348,90 @@ a{text-decoration:none;color:inherit}
 }
 .package h4{font-family:"DM Sans",sans-serif;font-weight:700;font-size:22px;line-height:31px;color:var(--teal);margin:0}
 .package p{font-family:"DM Sans",sans-serif;font-weight:700;font-size:16px;line-height:22px;color:var(--teal);margin:5px 0 0}
+/* ---------- plan finder (services) ---------- */
+.svc-finder{padding:40px 0 0}
+.svc-finder .finder-sub{margin-top:21px}
+.finder-box{
+  border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);
+  background:#fff;max-width:1120px;margin:28px auto 0;padding:28px 32px 32px;
+}
+.finder-step{margin-bottom:28px}
+.finder-step-title{
+  font-family:"Poppins",sans-serif;font-weight:500;font-size:20px;line-height:28px;
+  color:var(--teal);margin:0;display:flex;align-items:center;gap:12px;
+}
+.finder-num{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px;line-height:28px;text-align:center;
+}
+.finder-step-sub{font-size:15px;line-height:22px;color:var(--ink);margin:6px 0 14px}
+.finder-audience{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.finder-card{
+  font-family:inherit;text-align:left;color:var(--ink);cursor:pointer;background:#fff;
+  border:1px solid var(--border-soft);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.20);padding:16px;
+}
+.finder-card:hover{border-color:var(--teal)}
+.finder-card[aria-pressed="true"]{border-color:var(--teal);background:var(--pale);box-shadow:0 0 0 1px var(--teal)}
+.finder-card:focus-visible,.finder-pill:focus-visible,.finder-toggle button:focus-visible{
+  outline:2px solid var(--orange);outline-offset:2px;
+}
+.finder-card-title{display:block;font-family:"DM Sans",sans-serif;font-weight:700;font-size:17px;line-height:23px;color:var(--teal);margin-bottom:6px}
+.finder-card-desc{display:block;font-size:15px;line-height:21px}
+.finder-tag{
+  display:inline-block;margin-top:12px;font-size:12px;font-weight:700;line-height:17px;
+  color:var(--teal-dark);background:#fff;border:1px solid var(--teal);border-radius:11px;padding:3px 12px;
+}
+.finder-card[aria-pressed="true"] .finder-tag{background:var(--orange);border-color:var(--orange);color:#fff}
+.finder-pills{display:flex;flex-wrap:wrap;gap:10px}
+.finder-pill{
+  font-family:"DM Sans",sans-serif;font-weight:700;font-size:16px;line-height:22px;color:var(--teal);
+  border:1px solid var(--teal);background:#fff;border-radius:23px;padding:8px 20px;cursor:pointer;text-align:center;
+}
+.finder-pill small{display:block;font-weight:400;font-size:13px;color:var(--ink)}
+.finder-pill:hover{background:#fff7ec}
+.finder-pill[aria-pressed="true"]{background:var(--teal);color:#fff}
+.finder-pill[aria-pressed="true"] small{color:#fff}
+.finder-toggle{display:flex;max-width:520px;border:1px solid var(--teal);border-radius:24px;padding:3px;background:#fff}
+.finder-toggle button{
+  flex:1;font-family:inherit;border:0;background:transparent;border-radius:20px;padding:9px 14px;
+  font-weight:700;font-size:16px;line-height:22px;color:var(--teal);cursor:pointer;
+}
+.finder-toggle button small{display:block;font-weight:400;font-size:13px}
+.finder-toggle button[aria-pressed="true"]{background:rgba(238,138,17,.92);color:#fff}
+.finder-toggle button[aria-pressed="true"] small{color:#fff}
+.finder-note{font-size:15px;line-height:22px;color:var(--ink);margin:12px 0 0}
+.finder-note strong{color:var(--orange-text)}
+.finder-result{
+  background:var(--teal);border-radius:6px;padding:28px 32px;margin-top:28px;
+  display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:center;
+}
+.finder-kicker{
+  font-family:"Poppins",sans-serif;font-weight:600;font-size:13px;line-height:18px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--pale);margin:0 0 8px;
+}
+.finder-result-main h3{
+  font-family:"Poppins",sans-serif;font-weight:500;font-size:26px;line-height:34px;color:#fff;margin:0 0 10px;
+}
+.finder-focus-line{font-size:16px;line-height:24px;color:var(--pale);margin:0 0 14px}
+.finder-topics{margin:0;padding-left:20px;color:#fff;font-size:15px;line-height:22px}
+.finder-topics li{margin:5px 0}
+.finder-topics li::marker{color:var(--orange)}
+.finder-price{background:#fff;border-radius:6px;padding:22px 20px;text-align:center}
+.finder-price-label{
+  font-family:"Work Sans",sans-serif;font-weight:600;font-size:13px;line-height:18px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:0;
+}
+.finder-price-big{font-family:"Poppins",sans-serif;font-weight:700;font-size:44px;line-height:52px;color:var(--teal);margin:4px 0}
+.finder-price-big sup{font-size:22px}
+.finder-price-sub{font-size:14px;line-height:20px;color:var(--ink);margin:0}
+.finder-was{color:#777;text-decoration:line-through}
+.finder-save{
+  display:inline-block;margin-top:10px;background:var(--orange);color:#fff;font-weight:700;
+  font-size:13px;line-height:17px;border-radius:11px;padding:3px 14px;
+}
+.finder-save[hidden]{display:none}
+.finder-price .finder-cta{min-width:0;width:100%;margin-top:16px}
+.finder-cta-sub{font-size:13px;line-height:18px;color:var(--teal);margin:10px 0 0}
 .svc-ready{padding:37px 20px 44px;text-align:center}
 .svc-ready p{font-size:16px;font-weight:500;margin:21px 0 0}
 .btn-consult{
@@ -609,9 +700,32 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .svc-rates{padding-top:28px}
   .svc-rates .svc-sub2{font-size:4.8vw}
   .rate-grid{grid-template-columns:1fr;max-width:none;padding:0 20px;gap:16px;margin-top:20px}
-  .rate-card{height:17vw;min-height:58px}
+  .rate-card{height:auto;min-height:58px;padding-top:3vw;padding-bottom:3vw}
   .rate-card .r-label{font-size:5.4vw}
   .rate-card .r-price{font-size:5.4vw}
+  .rate-card .r-pack{font-size:3.8vw;line-height:1.5}
+  .svc-finder{padding-top:28px}
+  .finder-box{margin-top:20px;padding:20px 16px 22px}
+  .finder-step{margin-bottom:22px}
+  .finder-step-title{font-size:5vw;line-height:1.4}
+  .finder-num{width:7vw;height:7vw;min-width:24px;min-height:24px;font-size:4vw;line-height:7vw}
+  .finder-step-sub{font-size:4.4vw;line-height:1.55}
+  .finder-audience{grid-template-columns:1fr;gap:12px}
+  .finder-card{padding:4vw 4.6vw}
+  .finder-card-title{font-size:4.8vw;line-height:1.4}
+  .finder-card-desc{font-size:4.4vw;line-height:1.55}
+  .finder-tag{font-size:3.8vw}
+  .finder-pill{font-size:4.4vw;padding:2.8vw 5vw;border-radius:8vw}
+  .finder-pill small{font-size:3.8vw}
+  .finder-toggle button{font-size:4.4vw;padding:2.8vw 3vw}
+  .finder-toggle button small{font-size:3.8vw}
+  .finder-note{font-size:4.2vw;line-height:1.55}
+  .finder-result{grid-template-columns:1fr;padding:6vw 5vw;gap:6vw;margin-top:6vw}
+  .finder-result-main h3{font-size:5.6vw;line-height:1.4}
+  .finder-focus-line{font-size:4.6vw;line-height:1.6}
+  .finder-topics{font-size:4.4vw;line-height:1.55}
+  .finder-price-big{font-size:11vw;line-height:1.2}
+  .offer-finder-link{font-size:4.4vw;margin-top:6vw;padding:0 6.25vw}
   .rate-note{font-size:3.8vw;padding:0 30px}
   .package{margin:30px 20px 0;border-radius:12px;padding:20px 16px 24px}
   .package h4{font-size:6vw}
@@ -886,6 +1000,13 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .svc-ready p{font-size:21px}
   .btn-consult{font-size:20px;height:48px}
   .svc-ready .good-to-know{font-size:15px}
+  .rate-card{height:auto}
+  .finder-step-title{font-size:23px}
+  .finder-card-title{font-size:20px}
+  .finder-card-desc,.finder-step-sub,.finder-note,.finder-topics{font-size:18px}
+  .finder-result-main h3{font-size:24px}
+  .finder-price-big{font-size:40px}
+  .offer-finder-link{font-size:19px}
   .contact h1{font-size:28px}
   .contact-info h2{font-size:22px}
   .contact-info .c-lead{font-size:20px;max-width:600px}
