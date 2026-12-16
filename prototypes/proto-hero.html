@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype D — Guiding Star Math Academy</title>
+<meta name="description" content="Prototype D: Parent-first hero + sticky mobile CTA for Guiding Star Math Academy.">
+<style>
+  :root{
+    --teal:#10807f;
+    --teal-dark:#0b6564;
+    --orange:#ee8a11;
+    --orange-dark:#d17608;
+    --pale:#eef6f5;
+    --dark:#173f3f;
+    --ink:#1d2b2b;
+    --muted:#5b6f6f;
+    --white:#ffffff;
+    --line:#d7e6e4;
+    --radius:18px;
+    --shadow:0 18px 45px rgba(23,63,63,.14);
+    --shadow-sm:0 8px 24px rgba(23,63,63,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Extra bottom room whenever sticky bar is visible (mobile CSS, or forced by demo toggle).
+     JS keeps body.has-sticky-cta in sync with the forced state. */
+  @media (max-width:800px){ body{padding-bottom:92px} }
+  body.has-sticky-cta{padding-bottom:92px}
+
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- Prototype banner ---------- */
+  .proto-banner{
+    background:var(--dark);color:#dff0ee;font-size:.82rem;
+  }
+  .proto-banner .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-block:9px;flex-wrap:wrap;
+  }
+  .proto-banner strong{color:var(--orange);font-weight:700;letter-spacing:.02em}
+  .proto-banner .toggle-btn{
+    font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;
+    background:transparent;color:#dff0ee;border:1px solid rgba(255,255,255,.45);
+    border-radius:999px;padding:6px 14px;transition:background .2s,border-color .2s;
+  }
+  .proto-banner .toggle-btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .proto-banner .toggle-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--dark);font-size:1.02rem;line-height:1.15}
+  .logo-mark{
+    width:40px;height:40px;flex:none;border-radius:12px;background:var(--teal);
+    color:#fff;display:grid;place-items:center;font-size:1.25rem;font-family:Georgia,"Times New Roman",serif;
+  }
+  .logo small{display:block;font-weight:600;color:var(--teal);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  .topnav{display:flex;align-items:center;gap:28px}
+  .topnav a.link{font-weight:600;font-size:.95rem;color:var(--dark)}
+  .topnav a.link:hover{color:var(--teal)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:700;border-radius:999px;border:2px solid transparent;
+    padding:13px 24px;font-size:1rem;transition:background .2s,border-color .2s,color .2s,transform .15s;
+    cursor:pointer;text-align:center;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 22px rgba(238,138,17,.35)}
+  .btn-primary:hover{background:var(--orange-dark)}
+  .btn-outline{background:transparent;color:var(--dark);border-color:var(--teal)}
+  .btn-outline:hover{background:var(--pale)}
+  .btn-sm{padding:10px 20px;font-size:.92rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg,var(--pale) 0%,#ffffff 92%);
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;
+    padding-block:64px 72px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    color:var(--teal-dark);font-weight:700;font-size:.82rem;letter-spacing:.02em;
+    padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm);margin-bottom:22px;
+  }
+  .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--dark);
+    font-size:clamp(2.5rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px;
+  }
+  h1 .accent{color:var(--teal);position:relative;white-space:nowrap}
+  .hero-sub{font-size:1.16rem;color:#41585a;max-width:34rem;margin-bottom:30px}
+  .hero-sub strong{color:var(--dark)}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;font-size:.86rem;font-weight:600;color:var(--dark);
+  }
+  .badge .check{
+    width:19px;height:19px;flex:none;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.68rem;font-weight:800;
+  }
+  .trust-line{font-size:.9rem;color:var(--muted)}
+  .trust-line strong{color:var(--dark)}
+
+  .hero-photo{position:relative}
+  .photo-card{
+    position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/4.4;min-height:340px;
+    background:linear-gradient(145deg,var(--teal) 0%,var(--dark) 78%);
+    box-shadow:var(--shadow);
+  }
+  .photo-fallback{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+    color:rgba(255,255,255,.92);padding:32px;
+  }
+  .photo-fallback .star{font-size:3rem;color:var(--orange);line-height:1}
+  .photo-fallback p{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin-top:10px}
+  .photo-fallback small{font-size:.85rem;color:rgba(255,255,255,.75);letter-spacing:.12em;text-transform:uppercase}
+  .photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo-card::after{
+    content:"";position:absolute;inset:auto 0 0;height:38%;
+    background:linear-gradient(180deg,transparent,rgba(23,63,63,.38));pointer-events:none;
+  }
+  .floating-badge{
+    position:absolute;left:18px;bottom:18px;z-index:2;background:#fff;border-radius:14px;
+    box-shadow:var(--shadow);padding:13px 17px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 36px);
+  }
+  .floating-badge .icon{
+    width:38px;height:38px;flex:none;border-radius:50%;background:var(--pale);color:var(--orange);
+    display:grid;place-items:center;font-size:1.15rem;
+  }
+  .floating-badge strong{display:block;color:var(--dark);font-size:.92rem;line-height:1.25}
+  .floating-badge span{font-size:.8rem;color:var(--muted)}
+
+  /* ---------- Rates strip ---------- */
+  .rates{background:var(--dark);color:#fff;scroll-margin-top:84px}
+  .rates .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+    padding-block:26px;
+  }
+  .rates-head h2{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.2}
+  .rates-head h2 .from{color:var(--orange)}
+  .rates-head p{color:#bcd8d5;font-size:.92rem;margin-top:3px}
+  .rates-items{display:flex;gap:10px;flex-wrap:wrap}
+  .rate-item{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;
+    padding:10px 18px;text-align:center;min-width:118px;
+  }
+  .rate-item .label{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#bcd8d5;font-weight:700}
+  .rate-item .price{display:block;font-size:1.3rem;font-weight:800;line-height:1.25}
+  .rate-item .price small{font-size:.78rem;font-weight:600;color:#bcd8d5}
+  .rates-save{
+    font-weight:700;color:var(--dark);background:var(--orange);border-radius:999px;
+    padding:9px 18px;font-size:.9rem;white-space:nowrap;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{padding-block:68px;background:#fff}
+  .section-kicker{
+    color:var(--teal);font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;
+  }
+  .testimonials h2{
+    font-family:Georgia,"Times New Roman",serif;color:var(--dark);
+    font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;margin-bottom:34px;max-width:30rem;
+  }
+  .quote-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch}
+  .quote-card{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--pale);
+    padding:34px;display:flex;flex-direction:column;
+  }
+  .quote-card.featured{background:var(--white);border-top:6px solid var(--teal);box-shadow:var(--shadow-sm)}
+  .quote-card .mark{
+    font-family:Georgia,"Times New Roman",serif;font-size:2.6rem;line-height:.6;color:var(--orange);margin-bottom:16px;
+  }
+  .quote-card blockquote{
+    font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.15rem,2vw,1.45rem);
+    color:var(--dark);line-height:1.45;flex:1;
+  }
+  .quote-card.parent blockquote{font-size:1.08rem}
+  .quote-who{margin-top:22px;display:flex;align-items:center;gap:13px}
+  .avatar{
+    width:46px;height:46px;flex:none;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:1rem;
+  }
+  .avatar.orange{background:var(--orange)}
+  .quote-who strong{display:block;color:var(--dark);font-size:.98rem;line-height:1.3}
+  .quote-who span{font-size:.87rem;color:var(--muted)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--pale);border-top:1px solid var(--line);scroll-margin-top:84px}
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px;
+    font-size:.9rem;color:var(--muted);
+  }
+  footer strong{color:var(--dark)}
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:100;display:none;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    box-shadow:0 -8px 28px rgba(23,63,63,.16);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  .sticky-cta .row{
+    width:min(1120px,100%);margin-inline:auto;display:flex;align-items:center;gap:14px;justify-content:space-between;
+  }
+  .sticky-cta .note{font-size:.85rem;color:var(--muted);line-height:1.35}
+  .sticky-cta .note strong{display:block;color:var(--dark);font-size:.92rem}
+  .sticky-cta .btn{flex:none;padding:13px 22px}
+  @media (max-width:800px){ .sticky-cta{display:block} }
+  /* Demo toggle overrides (desktop preview) */
+  .sticky-cta.force-show{display:block !important}
+  .sticky-cta.force-hide{display:none !important}
+  @media (max-width:800px){ .sticky-cta.force-hide{display:none !important} }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;gap:38px;padding-block:44px 52px}
+    .photo-card{aspect-ratio:4/3;min-height:300px}
+    .quote-grid{grid-template-columns:1fr}
+    .rates .wrap{justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    .topnav a.link{display:none}
+    .topnav{gap:0}
+    .cta-row .btn{flex:1 1 100%}
+    .hero-sub{font-size:1.05rem}
+    .rates-items{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .rate-item{min-width:0}
+    .quote-card{padding:26px}
+    .sticky-cta .note{display:none}
+    .sticky-cta .btn{flex:1}
+    body{padding-bottom:84px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- Prototype banner -->
+<div class="proto-banner">
+  <div class="wrap">
+    <p><strong>Prototype D</strong> — Parent-first hero + sticky mobile CTA</p>
+    <button type="button" class="toggle-btn" id="ctaToggle" aria-pressed="false" aria-controls="stickyCta">
+      Toggle mobile bar
+    </button>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Guiding Star Math Academy — home">
+      <span class="logo-mark" aria-hidden="true">✦</span>
+      <span>Guiding Star<small>Math Academy</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a class="link" href="#top">Home</a>
+      <a class="link" href="#rates">Services</a>
+      <a class="link" href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a Call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap">
+      <div>
+        <p class="pill"><span class="dot" aria-hidden="true"></span> Now accepting new students · Grades K–12</p>
+        <h1 id="hero-heading">Math that finally <span class="accent">clicks.</span></h1>
+        <p class="hero-sub">Online 1-on-1 math tutoring with <strong>Estella Li</strong>, a dual-certified NYC teacher — for students who are struggling, keeping up, or aiming higher.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free 15-min call</a>
+          <a class="btn btn-outline" href="#rates">See subjects &amp; rates ↓</a>
+        </div>
+        <ul class="badges" style="list-style:none">
+          <li class="badge"><span class="check" aria-hidden="true">✓</span> NYS licensed Math 7–12 + Special Ed</li>
+          <li class="badge"><span class="check" aria-hidden="true">✓</span> 12+ years NYC public schools</li>
+          <li class="badge"><span class="check" aria-hidden="true">✓</span> Illustrative Mathematics expert</li>
+        </ul>
+        <p class="trust-line"><strong>Free consultation</strong> · No obligation · Replies within 24h</p>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-card">
+          <div class="photo-fallback" aria-hidden="true">
+            <div>
+              <div class="star">✦</div>
+              <p>Estella Li</p>
+              <small>Guiding Star Math Academy</small>
+            </div>
+          </div>
+          <img src="../img/hero.jpg" alt="Estella Li, founder of Guiding Star Math Academy" onerror="this.remove()">
+        </div>
+        <div class="floating-badge">
+          <span class="icon" aria-hidden="true">★</span>
+          <span>
+            <strong>Math for America</strong>
+            <span>Master Teacher Fellow</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rates strip -->
+  <section class="rates" id="rates" aria-labelledby="rates-heading">
+    <div class="wrap">
+      <div class="rates-head">
+        <h2 id="rates-heading">45-min sessions <span class="from">from $100</span></h2>
+        <p>Per session · online, 1-on-1</p>
+      </div>
+      <div class="rates-items">
+        <div class="rate-item"><span class="label">Elementary</span><span class="price">$100<small> /45 min</small></span></div>
+        <div class="rate-item"><span class="label">Middle</span><span class="price">$115<small> /45 min</small></span></div>
+        <div class="rate-item"><span class="label">High</span><span class="price">$135<small> /45 min</small></span></div>
+        <div class="rate-item"><span class="label">Test Prep &amp; AP</span><span class="price">$150<small> /45 min</small></span></div>
+      </div>
+      <p class="rates-save">10-pack saves $100</p>
+    </div>
+  </section>
+
+  <!-- Testimonials (static spotlight, no carousel) -->
+  <section class="testimonials" aria-labelledby="testimonials-heading">
+    <div class="wrap">
+      <p class="section-kicker">From school leaders &amp; parents</p>
+      <h2 id="testimonials-heading">Trusted by educators. Loved by families.</h2>
+      <div class="quote-grid">
+        <article class="quote-card featured">
+          <div class="mark" aria-hidden="true">“</div>
+          <blockquote>Estella Li is the epitome of a nurturing, responsive and thoughtful educator…</blockquote>
+          <div class="quote-who">
+            <span class="avatar" aria-hidden="true">C</span>
+            <span><strong>Christina</strong><span>Principal, NYCDOE</span></span>
+          </div>
+        </article>
+        <article class="quote-card parent">
+          <div class="mark" aria-hidden="true">“</div>
+          <blockquote>…my daughter was always eager to attend her classes. I would highly recommend her!</blockquote>
+          <div class="quote-who">
+            <span class="avatar orange" aria-hidden="true">R</span>
+            <span><strong>Raymond</strong><span>Dad to Raina</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p><strong>Guiding Star Math Academy</strong> · Online 1-on-1 math tutoring, Grades K–12</p>
+    <a class="btn btn-primary btn-sm" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free 15-min call</a>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA bar -->
+<div class="sticky-cta" id="stickyCta" role="region" aria-label="Book a call">
+  <div class="row">
+    <p class="note"><strong>Free 15-min call</strong>No obligation · Replies within 24h</p>
+    <a class="btn btn-primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free 15-min call</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var bar = document.getElementById('stickyCta');
+    var btn = document.getElementById('ctaToggle');
+    if (!bar || !btn) return;
+
+    function isForcedShow() { return bar.classList.contains('force-show'); }
+    function isForcedHide() { return bar.classList.contains('force-hide'); }
+    function isVisibleByViewport() { return window.matchMedia('(max-width: 800px)').matches; }
+
+    function sync() {
+      var visible = isForcedShow() || (!isForcedHide() && isVisibleByViewport());
+      document.body.classList.toggle('has-sticky-cta', visible);
+      btn.setAttribute('aria-pressed', visible && !isVisibleByViewport() ? 'true' : (isForcedHide() ? 'false' : 'false'));
+      btn.textContent = visible ? 'Hide mobile bar' : 'Show mobile bar';
+    }
+
+    btn.addEventListener('click', function () {
+      if (isForcedShow()) {
+        bar.classList.remove('force-show');
+        bar.classList.add('force-hide');
+      } else if (isForcedHide()) {
+        bar.classList.remove('force-hide');
+        bar.classList.add('force-show');
+      } else if (isVisibleByViewport()) {
+        bar.classList.add('force-hide');
+      } else {
+        bar.classList.add('force-show');
+      }
+      sync();
+    });
+
+    // Keep button label / body padding correct across resizes without a forced state.
+    var mq = window.matchMedia('(max-width: 800px)');
+    var onChange = function () { sync(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+
+    sync();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype A — Consultation Booking | Guiding Star Math Academy</title>
+<meta name="description" content="Prototype booking section for Guiding Star Math Academy. Demo only — submit is simulated.">
+<style>
+  :root{
+    --teal:#10807f;
+    --teal-dark:#0b6564;
+    --orange:#ee8a11;
+    --orange-dark:#d97706;
+    --pale:#eef6f5;
+    --dark:#173f3f;
+    --ink:#1e2e2e;
+    --muted:#5b6f6f;
+    --line:#d7e6e4;
+    --white:#ffffff;
+    --radius:20px;
+    --shadow:0 24px 60px rgba(23,63,63,.14), 0 4px 16px rgba(23,63,63,.08);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--pale);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--teal-dark)}
+  :focus-visible{
+    outline:3px solid var(--orange);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  /* Prototype banner */
+  .proto-banner{
+    background:var(--dark);
+    color:#fff;
+    text-align:center;
+    padding:10px 16px;
+    font-size:13px;
+    letter-spacing:.02em;
+  }
+  .proto-banner strong{color:#ffb45e;font-weight:700}
+  .proto-banner span{opacity:.92}
+
+  /* Hero section — the ONE section, homepage-sized */
+  .hero{
+    padding:56px 20px 64px;
+    background:
+      radial-gradient(700px 380px at 15% -10%, rgba(16,128,127,.14), transparent 60%),
+      radial-gradient(700px 380px at 90% 110%, rgba(238,138,17,.12), transparent 60%),
+      var(--pale);
+  }
+  .hero-inner{max-width:1040px;margin:0 auto}
+  .eyebrow{
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 10px;
+  }
+  .hero-title{
+    text-align:center;
+    font-size:clamp(28px,4.5vw,42px);
+    line-height:1.15;
+    color:var(--dark);
+    margin:0 auto 12px;
+    max-width:680px;
+    letter-spacing:-.02em;
+  }
+  .hero-sub{
+    text-align:center;
+    color:var(--muted);
+    font-size:17px;
+    margin:0 auto 8px;
+    max-width:620px;
+  }
+  .microcopy{
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+    color:var(--teal-dark);
+    margin:0 0 28px;
+  }
+  .microcopy .dot{color:var(--orange);margin:0 6px}
+
+  /* Card */
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    overflow:hidden;
+  }
+
+  /* LEFT trust column */
+  .trust{
+    background:var(--dark);
+    color:#eaf4f3;
+    padding:28px 28px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    min-width:0;
+  }
+  .trust-photo{
+    border-radius:14px;
+    overflow:hidden;
+    aspect-ratio:4/3;
+    background:#0f2f2f;
+  }
+  .trust-photo img{
+    width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  }
+  .trust-name{
+    font-size:22px;line-height:1.2;color:#fff;margin:0;font-weight:800;letter-spacing:-.01em;
+  }
+  .trust-role{
+    font-size:14px;color:#a9d8d5;margin:2px 0 0;
+  }
+  .trust-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .trust-list li{
+    display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;
+  }
+  .check{
+    flex:0 0 auto;width:22px;height:22px;border-radius:999px;
+    background:var(--orange);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;margin-top:1px;
+  }
+  .quote{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    border-left:4px solid var(--orange);
+    border-radius:12px;
+    padding:16px 16px 14px;
+    margin:0;
+  }
+  .quote p{
+    margin:0 0 8px;font-size:15px;line-height:1.6;color:#f2f8f7;font-style:italic;
+  }
+  .quote cite{
+    font-style:normal;font-size:13px;font-weight:700;color:#ffb45e;letter-spacing:.02em;
+  }
+  .trust-contact{
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,.14);
+    padding-top:16px;
+    display:grid;gap:8px;
+  }
+  .trust-contact p{margin:0;font-size:13px;color:#a9d8d5}
+  .trust-contact a{
+    color:#fff;font-weight:700;text-decoration:none;font-size:15px;word-break:break-word;
+  }
+  .trust-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* RIGHT form column */
+  .form-col{padding:32px 32px 26px;min-width:0}
+  .form-col h2{
+    font-size:26px;line-height:1.2;color:var(--dark);margin:0 0 6px;letter-spacing:-.01em;
+  }
+  .form-col .lede{color:var(--muted);margin:0 0 22px;font-size:15px}
+  .field{margin-bottom:18px;min-width:0}
+  .field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  label.field-label, legend.field-label{
+    display:block;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:7px;padding:0;
+  }
+  .req{color:var(--orange-dark);font-weight:800}
+  .optional{color:var(--muted);font-weight:400;font-size:13px}
+  input[type="text"],input[type="email"],select{
+    width:100%;
+    font:inherit;font-size:16px;color:var(--ink);
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    min-height:48px;
+  }
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5L7 7.5L13 1.5' fill='none' stroke='%2310807f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  input::placeholder{color:#8aa0a0}
+  input:focus,select:focus{border-color:var(--teal);outline:3px solid rgba(16,128,127,.22);outline-offset:1px}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#c0392b}
+  .error{
+    display:none;color:#b42318;font-size:13px;font-weight:600;margin-top:6px;
+  }
+  .error.show{display:block}
+  .hint{color:var(--muted);font-size:13px;margin-top:6px}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{
+    position:absolute;opacity:0;width:1px;height:1px;margin:0;
+  }
+  .chip label{
+    display:inline-flex;align-items:center;cursor:pointer;
+    font-size:14px;font-weight:600;color:var(--dark);
+    background:var(--pale);
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    padding:9px 14px;
+    min-height:40px;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+    user-select:none;
+  }
+  .chip label:hover{border-color:var(--teal)}
+  .chip input:checked + label{
+    background:var(--teal);border-color:var(--teal);color:#fff;
+  }
+  .chip input:focus-visible + label{
+    outline:3px solid var(--orange);outline-offset:2px;
+  }
+
+  .submit-btn{
+    width:100%;
+    font:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;
+    color:#fff;background:var(--orange);border:0;border-radius:12px;
+    padding:16px 20px;min-height:56px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 8px 20px rgba(238,138,17,.28);
+    transition:background .15s ease,transform .1s ease;
+  }
+  .submit-btn:hover:not(:disabled){background:var(--orange-dark)}
+  .submit-btn:active:not(:disabled){transform:translateY(1px)}
+  .submit-btn:disabled{opacity:.75;cursor:wait;box-shadow:none}
+  .spinner{
+    width:18px;height:18px;border-radius:50%;flex:0 0 auto;
+    border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;
+    animation:spin .7s linear infinite;display:none;
+  }
+  .submit-btn.loading .spinner{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .spinner{animation-duration:2s}
+    *{transition:none !important}
+  }
+
+  .demo-note{
+    text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0;
+  }
+  .calendar-alt{margin-top:18px;text-align:center}
+  .calendar-alt p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .btn-secondary{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-size:15px;font-weight:700;text-decoration:none;
+    color:var(--teal-dark);background:#fff;
+    border:1.5px solid var(--teal);border-radius:12px;
+    padding:13px 20px;min-height:48px;width:100%;
+    transition:background .15s ease;
+  }
+  .btn-secondary:hover{background:var(--pale)}
+
+  /* Success */
+  .success{display:none;text-align:center;padding:12px 4px 4px}
+  .success.show{display:block}
+  .success-badge{
+    width:64px;height:64px;border-radius:50%;margin:8px auto 18px;
+    background:var(--pale);border:2px solid var(--teal);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;
+  }
+  .success h2{margin-bottom:8px}
+  .success p{color:var(--muted);margin:0 auto 6px;max-width:440px;font-size:16px}
+  .success .summary{
+    background:var(--pale);border:1px solid var(--line);border-radius:12px;
+    text-align:left;padding:14px 16px;margin:18px 0 20px;font-size:14px;color:var(--dark);
+  }
+  .success .summary div{display:flex;justify-content:space-between;gap:16px;padding:4px 0;flex-wrap:wrap}
+  .success .summary dt{font-weight:700;margin:0}
+  .success .summary dd{margin:0;text-align:right;color:var(--muted);font-weight:600}
+  .btn-reset{
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+    color:var(--teal-dark);background:#fff;border:1.5px solid var(--teal);
+    border-radius:12px;padding:13px 22px;min-height:48px;
+  }
+  .btn-reset:hover{background:var(--pale)}
+
+  .rates{
+    max-width:1040px;margin:22px auto 0;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;
+    font-size:13px;color:var(--muted);text-align:center;padding:0 8px;
+  }
+  .rates strong{color:var(--dark)}
+
+  @media (max-width:840px){
+    .hero{padding:36px 14px 44px}
+    .card{grid-template-columns:minmax(0,1fr)}
+    .trust{padding:22px 20px 20px}
+    .trust-photo{aspect-ratio:16/10}
+    .form-col{padding:26px 20px 22px}
+    .field-row{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:420px){
+    .chip label{font-size:13px;padding:8px 12px}
+    .submit-btn{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-banner" role="note">
+  <strong>Prototype A</strong> <span>— Council pick #1: booking that actually submits</span>
+</div>
+
+<main class="hero">
+  <div class="hero-inner">
+
+    <p class="eyebrow">Guiding Star Math Academy</p>
+    <h1 class="hero-title">Start with a free consultation</h1>
+    <p class="hero-sub">Tell Estella where your child is now — and where they want to be. She&rsquo;ll reply personally with next steps.</p>
+    <p class="microcopy">Free<span class="dot">&middot;</span>15 minutes<span class="dot">&middot;</span>No obligation</p>
+
+    <section class="card" aria-label="Book a consultation with Estella Li">
+
+      <!-- LEFT: trust column -->
+      <aside class="trust">
+        <div class="trust-photo">
+          <img src="../img/tutor.jpg" alt="Estella Li, founder and tutor at Guiding Star Math Academy" width="800" height="600" loading="eager">
+        </div>
+
+        <div>
+          <h2 class="trust-name">Estella Li</h2>
+          <p class="trust-role">Founder &amp; tutor, Math for America Master Teacher</p>
+        </div>
+
+        <ul class="trust-list">
+          <li><span class="check" aria-hidden="true">&#10003;</span><span>NYS licensed Math 7&ndash;12 + Special Ed, M.S.Ed</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span>12+ years NYC public schools</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span>Reply within 24 hours</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span>1-on-1 online K&ndash;12 + SHSAT / SAT&ndash;ACT / ISEE / AP Statistics prep</span></li>
+        </ul>
+
+        <blockquote class="quote">
+          <p>&ldquo;Estella was incredibly patient, kind and fun&hellip; building up math skills and restoring her confidence.&rdquo;</p>
+          <cite>&mdash; Irene, Mom to Rebecca</cite>
+        </blockquote>
+
+        <div class="trust-contact">
+          <p>Prefer to reach out directly?</p>
+          <a href="tel:+16466533343">(646) 653&ndash;3343</a>
+          <a href="mailto:estella.guidingstar@gmail.com">estella.guidingstar@gmail.com</a>
+        </div>
+      </aside>
+
+      <!-- RIGHT: form column -->
+      <div class="form-col">
+
+        <form id="bookingForm" novalidate>
+          <h2 id="formHeading">Request your free consultation</h2>
+          <p class="lede">Takes about 30 seconds. Estella reads every request herself.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="parentName">Parent name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="parentName" name="parentName" autocomplete="name" placeholder="e.g. Alex Morgan" required aria-describedby="parentNameError">
+              <p class="error" id="parentNameError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailError">
+              <p class="error" id="emailError" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="grade">Student grade <span class="req" aria-hidden="true">*</span></label>
+            <select id="grade" name="grade" required aria-describedby="gradeError">
+              <option value="" selected>Select grade level&hellip;</option>
+              <option value="Elementary">Elementary (K&ndash;5)</option>
+              <option value="Middle">Middle school (6&ndash;8)</option>
+              <option value="High">High school (9&ndash;12)</option>
+              <option value="College &amp; Beyond">College &amp; Beyond</option>
+            </select>
+            <p class="error" id="gradeError" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">What&rsquo;s the focus? <span class="optional">(pick one)</span></legend>
+            <div class="chips">
+              <span class="chip"><input type="radio" id="focus-homework" name="focus" value="Homework help"><label for="focus-homework">Homework help</label></span>
+              <span class="chip"><input type="radio" id="focus-catchup" name="focus" value="Catching up &amp; confidence"><label for="focus-catchup">Catching up &amp; confidence</label></span>
+              <span class="chip"><input type="radio" id="focus-shsat" name="focus" value="SHSAT"><label for="focus-shsat">SHSAT</label></span>
+              <span class="chip"><input type="radio" id="focus-sat" name="focus" value="SAT–ACT"><label for="focus-sat">SAT&ndash;ACT</label></span>
+              <span class="chip"><input type="radio" id="focus-isee" name="focus" value="ISEE–SSAT"><label for="focus-isee">ISEE&ndash;SSAT</label></span>
+              <span class="chip"><input type="radio" id="focus-ap" name="focus" value="AP Statistics"><label for="focus-ap">AP Statistics</label></span>
+              <span class="chip"><input type="radio" id="focus-regents" name="focus" value="Regents"><label for="focus-regents">Regents</label></span>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="times">Preferred days / times <span class="optional">(optional)</span></label>
+            <input type="text" id="times" name="times" placeholder="e.g. Weekday afternoons, Saturday mornings&hellip;" autocomplete="off">
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submitLabel">Request my free consultation</span>
+          </button>
+          <p class="demo-note">Demo prototype &mdash; submit is simulated, no email is sent.</p>
+        </form>
+
+        <!-- Success state -->
+        <div class="success" id="successBox" role="status" aria-live="polite" tabindex="-1">
+          <div class="success-badge" aria-hidden="true">&#10003;</div>
+          <h2 id="successHeading">Got it &mdash; thanks!</h2>
+          <p>Estella replies within 24 hours. Keep an eye on your inbox &mdash; and check your spam folder just in case.</p>
+          <dl class="summary" id="summaryList"></dl>
+          <button type="button" class="btn-reset" id="sendAnotherBtn">Send another</button>
+          <p class="demo-note">Demo prototype &mdash; submit is simulated, no email is sent.</p>
+        </div>
+
+        <div class="calendar-alt">
+          <p>Prefer to pick a time now?</p>
+          <a class="btn-secondary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener noreferrer">Open calendar &rarr;</a>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="rates">
+      <span><strong>$100</strong> Elementary / 45 min</span>
+      <span><strong>$115</strong> Middle</span>
+      <span><strong>$135</strong> High</span>
+      <span><strong>$150</strong> Test Prep &amp; AP</span>
+    </p>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('bookingForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = document.getElementById('submitLabel');
+  var successBox = document.getElementById('successBox');
+  var successHeading = document.getElementById('successHeading');
+  var summaryList = document.getElementById('summaryList');
+  var sendAnotherBtn = document.getElementById('sendAnotherBtn');
+
+  var nameInput = document.getElementById('parentName');
+  var emailInput = document.getElementById('email');
+  var gradeSelect = document.getElementById('grade');
+  var timesInput = document.getElementById('times');
+
+  var errors = {
+    parentName: document.getElementById('parentNameError'),
+    email: document.getElementById('emailError'),
+    grade: document.getElementById('gradeError')
+  };
+
+  function setError(input, errorEl, message) {
+    if (message) {
+      errorEl.textContent = message;
+      errorEl.classList.add('show');
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    errorEl.textContent = '';
+    errorEl.classList.remove('show');
+    input.removeAttribute('aria-invalid');
+    return true;
+  }
+
+  function validate() {
+    var ok = true;
+    var firstInvalid = null;
+
+    var name = nameInput.value.trim();
+    var nameOk = setError(nameInput, errors.parentName,
+      name.length < 2 ? 'Please enter your name.' : '');
+    if (!nameOk) { ok = false; firstInvalid = firstInvalid || nameInput; }
+
+    var email = emailInput.value.trim();
+    var emailOk = setError(emailInput, errors.email,
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '');
+    if (!emailOk) { ok = false; firstInvalid = firstInvalid || emailInput; }
+
+    var gradeOk = setError(gradeSelect, errors.grade,
+      !gradeSelect.value ? 'Please select a grade level.' : '');
+    if (!gradeOk) { ok = false; firstInvalid = firstInvalid || gradeSelect; }
+
+    return { ok: ok, firstInvalid: firstInvalid };
+  }
+
+  // Clear field error as soon as user fixes it.
+  [nameInput, emailInput].forEach(function (el) {
+    el.addEventListener('input', function () {
+      var err = errors[el.id];
+      if (err && err.classList.contains('show')) setError(el, err, '');
+    });
+  });
+  gradeSelect.addEventListener('change', function () {
+    if (gradeSelect.value) setError(gradeSelect, errors.grade, '');
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var result = validate();
+    if (!result.ok) {
+      if (result.firstInvalid) result.firstInvalid.focus();
+      return;
+    }
+
+    // Loading state (~900ms simulated send)
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    submitLabel.textContent = 'Sending\u2026';
+    submitBtn.setAttribute('aria-busy', 'true');
+
+    var name = nameInput.value.trim();
+    var firstName = name.split(/\s+/)[0];
+    var focusEl = form.querySelector('input[name="focus"]:checked');
+    var focus = focusEl ? focusEl.value : 'Not specified';
+    var times = timesInput.value.trim() || 'Flexible';
+
+    window.setTimeout(function () {
+      // Success state
+      successHeading.textContent = 'Got it \u2014 thanks, ' + firstName + '. Estella replies within 24 hours.';
+      summaryList.innerHTML =
+        '<div><dt>Name</dt><dd></dd></div>' +
+        '<div><dt>Email</dt><dd></dd></div>' +
+        '<div><dt>Grade</dt><dd></dd></div>' +
+        '<div><dt>Focus</dt><dd></dd></div>' +
+        '<div><dt>Preferred times</dt><dd></dd></div>';
+      var cells = summaryList.querySelectorAll('dd');
+      cells[0].textContent = name;
+      cells[1].textContent = emailInput.value.trim();
+      cells[2].textContent = gradeSelect.value;
+      cells[3].textContent = focus;
+      cells[4].textContent = times;
+
+      form.hidden = true;
+      successBox.classList.add('show');
+      successBox.focus();
+
+      // Restore button for a future reset
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+      submitLabel.textContent = 'Request my free consultation';
+      submitBtn.removeAttribute('aria-busy');
+    }, 900);
+  });
+
+  sendAnotherBtn.addEventListener('click', function () {
+    form.reset();
+    [nameInput, emailInput, gradeSelect].forEach(function (el) {
+      el.removeAttribute('aria-invalid');
+    });
+    Object.keys(errors).forEach(function (k) {
+      errors[k].textContent = '';
+      errors[k].classList.remove('show');
+    });
+    successBox.classList.remove('show');
+    form.hidden = false;
+    nameInput.focus();
+  });
+})();
+</script>
+</body>
+</html>

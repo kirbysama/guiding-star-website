@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype C — How It Works &amp; FAQ | Guiding Star Math Academy</title>
+<style>
+  :root{
+    --teal:#10807f;
+    --teal-dark:#0b6463;
+    --orange:#ee8a11;
+    --orange-dark:#c96f08;
+    --pale:#eef6f5;
+    --dark:#173f3f;
+    --ink:#1e2e2e;
+    --muted:#5a6f6e;
+    --line:#d7e5e3;
+    --white:#ffffff;
+    --wrong-bg:#fff3ec;
+    --wrong:#b34700;
+    --good-bg:#e9f6f0;
+    --good:#0d5c3f;
+    --radius:16px;
+    --shadow:0 6px 24px rgba(23,63,63,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--pale);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Prototype banner */
+  .proto-banner{
+    background:var(--dark);
+    color:#cfe8e6;
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    text-align:center;
+    padding:10px 16px;
+  }
+  .proto-banner strong{color:#ffb25e}
+
+  .site-head{padding:22px 0 6px}
+  .brand{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .brand-mark{
+    width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+    background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:1.05rem;
+  }
+  .brand-name{font-weight:800;color:var(--dark);font-size:1.08rem;line-height:1.2}
+  .brand-sub{color:var(--muted);font-size:.88rem}
+  .head-cta{margin-left:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
+    border-radius:999px;padding:12px 22px;border:2px solid transparent;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:var(--orange-dark)}
+  .btn:focus-visible,summary:focus-visible,input:focus-visible{
+    outline:3px solid var(--orange);outline-offset:2px;
+  }
+  .btn:active{transform:translateY(1px)}
+
+  main{padding:18px 0 56px}
+  section{padding:34px 0 6px}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--teal-dark);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;margin:0 0 12px;
+  }
+  h1,h2{color:var(--dark);line-height:1.18;margin:0 0 10px}
+  h1{font-size:clamp(1.7rem,4vw,2.4rem)}
+  h2{font-size:clamp(1.45rem,3.2vw,2rem)}
+  h3{color:var(--dark);margin:0 0 6px;font-size:1.08rem}
+  .lede{color:var(--muted);max-width:680px;margin:0 0 24px;font-size:1.02rem}
+  .accent{color:var(--orange)}
+
+  /* Section 1: steps */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    list-style:none;margin:0;padding:0;
+  }
+  .step{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px 22px;box-shadow:var(--shadow);position:relative;
+  }
+  .step-num{
+    position:absolute;top:16px;right:18px;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--pale);color:var(--teal-dark);
+    display:grid;place-items:center;font-weight:800;font-size:.95rem;
+    border:1px solid var(--line);
+  }
+  .icon{
+    width:52px;height:52px;border-radius:14px;margin-bottom:14px;
+    display:grid;place-items:center;background:var(--pale);color:var(--teal);
+  }
+  .icon svg{width:28px;height:28px}
+  .step p{margin:0;color:var(--muted);font-size:.96rem}
+  .step .step-tag{
+    display:inline-block;margin-top:12px;font-size:.78rem;font-weight:700;
+    color:var(--orange-dark);
+  }
+
+  /* Section 2: sample lesson */
+  .lesson-card{
+    background:var(--white);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .lesson-head{
+    background:var(--dark);color:#e6f2f1;padding:20px 26px;
+    display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .avatar{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    background:var(--orange);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:1rem;
+  }
+  .lesson-head p{margin:0;font-size:.92rem;color:#bcd8d6}
+  .lesson-head strong{color:#fff;font-size:1rem}
+  .lesson-body{padding:24px 26px 26px}
+  .mistake{
+    display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;
+    margin:0 0 20px;
+  }
+  .math-box{
+    border-radius:12px;padding:16px;text-align:center;
+  }
+  .math-box .label{
+    display:block;font-size:.75rem;font-weight:800;letter-spacing:.08em;
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .math-box .expr{font-size:1.35rem;font-weight:800;color:var(--dark);letter-spacing:.01em}
+  .math-box.wrong{background:var(--wrong-bg);border:1.5px dashed #f0b285}
+  .math-box.wrong .label{color:var(--wrong)}
+  .math-box.wrong .expr{text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+  .math-box.right{background:var(--good-bg);border:1.5px solid #9fd3bc}
+  .math-box.right .label{color:var(--good)}
+  .mistake-arrow{display:grid;place-items:center;color:var(--muted);font-weight:800;font-size:1.2rem}
+  .fix-steps{list-style:none;counter-reset:fix;margin:0 0 8px;padding:0;display:grid;gap:10px}
+  .fix-steps li{
+    counter-increment:fix;position:relative;padding:12px 16px 12px 52px;
+    background:var(--pale);border-radius:12px;font-size:.98rem;
+  }
+  .fix-steps li::before{
+    content:counter(fix);
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  }
+  .fix-steps .math{font-weight:800;color:var(--dark);white-space:nowrap}
+  .try-it{
+    margin-top:22px;border-top:2px dashed var(--line);padding-top:22px;
+  }
+  .try-it h3{font-size:1.12rem}
+  .try-it p{margin:0 0 14px;color:var(--muted)}
+  .problem{
+    display:inline-block;background:var(--dark);color:#fff;border-radius:10px;
+    padding:10px 18px;font-size:1.2rem;font-weight:800;margin:0 0 16px;
+  }
+  .practice-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:6px;flex:1 1 220px;max-width:320px}
+  .field label{font-size:.85rem;font-weight:700;color:var(--dark)}
+  .field input{
+    font:inherit;font-size:1.05rem;padding:11px 14px;width:100%;
+    border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  }
+  .field input::placeholder{color:#9db3b1}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal-dark)}
+  .feedback{
+    margin-top:14px;border-radius:12px;padding:0 16px;max-height:0;overflow:hidden;
+    opacity:0;transition:all .2s ease;font-size:.97rem;
+  }
+  .feedback.show{padding:13px 16px;max-height:200px;opacity:1}
+  .feedback.ok{background:var(--good-bg);border:1.5px solid #9fd3bc;color:var(--good)}
+  .feedback.retry{background:var(--wrong-bg);border:1.5px solid #f0b285;color:var(--wrong)}
+  .hint-line{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+  .hint-line button{
+    font:inherit;font-size:.88rem;font-weight:700;color:var(--teal);
+    background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;
+  }
+  .hint-line button:hover{color:var(--teal-dark)}
+
+  /* Section 3: FAQ */
+  .faq-list{display:grid;gap:12px;max-width:820px}
+  details{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 2px 10px rgba(23,63,63,.05);overflow:hidden;
+  }
+  details[open]{border-color:var(--teal)}
+  summary{
+    list-style:none;cursor:pointer;padding:17px 52px 17px 20px;position:relative;
+    font-weight:700;color:var(--dark);font-size:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--teal-dark);
+    display:grid;place-items:center;font-size:1.15rem;font-weight:800;line-height:1;
+  }
+  details[open] summary::after{content:"–";background:var(--teal);color:#fff}
+  .faq-a{padding:0 20px 18px;color:var(--muted);font-size:.97rem}
+  .faq-a p{margin:0}
+  .faq-a a{font-weight:600}
+
+  /* CTA band */
+  .cta-band{
+    margin-top:44px;background:var(--teal);color:#fff;border-radius:20px;
+    padding:36px 30px;text-align:center;box-shadow:var(--shadow);
+  }
+  .cta-band h2{color:#fff;margin-bottom:8px}
+  .cta-band p{margin:0 auto 20px;color:#d3ecea;max-width:520px}
+  .cta-band .btn{background:var(--orange);color:#fff;font-size:1.02rem;padding:14px 28px}
+  .cta-band .btn:hover{background:var(--orange-dark)}
+  .cta-note{display:block;margin-top:12px;font-size:.85rem;color:#a8d2cf}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:.85rem;padding:26px 20px 10px;
+  }
+
+  @media (max-width:760px){
+    .steps{grid-template-columns:1fr}
+    .mistake{grid-template-columns:1fr}
+    .mistake-arrow{transform:rotate(90deg);padding:2px 0}
+    .head-cta{margin-left:0}
+    .lesson-body{padding:20px 18px 22px}
+    .lesson-head{padding:18px}
+    .practice-form .btn{width:100%}
+    .field{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-banner"><strong>Prototype C</strong> &nbsp;—&nbsp; How it works, a real lesson moment &amp; FAQ</div>
+
+<header class="site-head">
+  <div class="wrap brand">
+    <div class="brand-mark" aria-hidden="true">★</div>
+    <div>
+      <div class="brand-name">Guiding Star Math Academy</div>
+      <div class="brand-sub">Estella Li · 1-on-1 online math tutoring</div>
+    </div>
+    <div class="head-cta">
+      <a class="btn btn-orange" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free call</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== SECTION 1 ===== -->
+  <section aria-labelledby="how-heading">
+    <p class="eyebrow">Getting started</p>
+    <h1 id="how-heading">How tutoring works</h1>
+    <p class="lede">Three simple steps — no forms to wrestle with, no commitment to start. You talk to Estella first, she builds a plan around your child, then sessions begin.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>Free 15-minute call</h3>
+        <p>We talk through your child&rsquo;s goals — no obligation.</p>
+        <span class="step-tag">That&rsquo;s the whole first step</span>
+      </li>
+
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <h3>Baseline + personalized plan</h3>
+        <p>Estella pinpoints where they are and builds a step-by-step plan.</p>
+        <span class="step-tag">Beyond the textbook — matched to your child</span>
+      </li>
+
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <h3>Weekly 1-on-1 sessions</h3>
+        <p>Online, at your pace, with regular progress updates to you.</p>
+        <span class="step-tag">Video + digital whiteboard</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== SECTION 2 ===== -->
+  <section aria-labelledby="teach-heading">
+    <p class="eyebrow">A real lesson moment</p>
+    <h2 id="teach-heading">See how Estella teaches</h2>
+    <p class="lede">In a session, Estella doesn&rsquo;t just give answers — she finds the exact spot where thinking went sideways, then fixes it together. Here&rsquo;s a common middle-school moment.</p>
+
+    <div class="lesson-card">
+      <div class="lesson-head">
+        <div class="avatar" aria-hidden="true">EL</div>
+        <div>
+          <strong>Estella Li</strong>
+          <p>NYS licensed Math 7–12 teacher · IM curriculum expert · 12+ years in NYC classrooms</p>
+        </div>
+      </div>
+
+      <div class="lesson-body">
+        <h3>The classic slip: forgetting to distribute</h3>
+        <p style="color:var(--muted);margin:0 0 16px">A student was asked to expand <strong style="color:var(--dark)">−2(x + 3)</strong>. Here&rsquo;s what happened — and how Estella untangles it:</p>
+
+        <div class="mistake">
+          <div class="math-box wrong">
+            <span class="label">✗ Student wrote</span>
+            <span class="expr">−2x + 3</span>
+          </div>
+          <div class="mistake-arrow" aria-hidden="true">→</div>
+          <div class="math-box right">
+            <span class="label">✓ Corrected</span>
+            <span class="expr">−2x − 6</span>
+          </div>
+        </div>
+
+        <ol class="fix-steps">
+          <li><span class="math">−2</span> multiplies <em>everything</em> inside the brackets — both <span class="math">x</span> <em>and</em> <span class="math">3</span>.</li>
+          <li>So: <span class="math">−2(x + 3) = −2x + (−6)</span> — the <span class="math">3</span> becomes <span class="math">−6</span>, it doesn&rsquo;t stay as <span class="math">+3</span>.</li>
+          <li>Clean it up: <span class="math">−2x − 6</span>. That&rsquo;s the whole trick — one multiplier, every term.</li>
+        </ol>
+
+        <div class="try-it">
+          <h3>Try it yourself</h3>
+          <p>Same idea, your turn. Watch out: there&rsquo;s a minus sign in front of the brackets.</p>
+          <div class="problem" id="equation">4 − (x + 2) = 9</div>
+
+          <form class="practice-form" id="practice-form" novalidate>
+            <div class="field">
+              <label for="answer">What is x?</label>
+              <input type="text" id="answer" name="answer" inputmode="text" autocomplete="off"
+                     placeholder="Type the value of x, e.g. −7" aria-describedby="feedback">
+            </div>
+            <button type="submit" class="btn btn-teal">Check</button>
+          </form>
+
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+          <p class="hint-line" id="hint-line" hidden>
+            Need a nudge? <button type="button" id="hint-btn" aria-expanded="false" aria-controls="hint-text">Show a hint</button>
+            <span id="hint-text" hidden> — First rewrite 4 − (x + 2) by distributing that minus: 4 − x − 2 = 9. Then simplify the left side and solve for x.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3 ===== -->
+  <section aria-labelledby="faq-heading">
+    <p class="eyebrow">Parent FAQ</p>
+    <h2 id="faq-heading">Questions parents ask most</h2>
+    <p class="lede">Straight answers, no fine print. Anything else on your mind — the free call is a good place to ask.</p>
+
+    <div class="faq-list">
+      <details>
+        <summary>What happens on the free call?</summary>
+        <div class="faq-a"><p>It&rsquo;s a relaxed 15-minute video conversation with Estella. You describe where your child is and what you&rsquo;re hoping for, she asks a few questions about their coursework, and together you decide whether tutoring is a good fit — no obligation either way.</p></div>
+      </details>
+
+      <details>
+        <summary>How do online sessions work — what do we need?</summary>
+        <div class="faq-a"><p>Sessions are 1-on-1 over video with a shared digital whiteboard, so your child can see Estella&rsquo;s work and show their own. All you need is a computer or tablet with a camera and a reasonably quiet spot — Estella handles the rest.</p></div>
+      </details>
+
+      <details>
+        <summary>Do you work with IEP / Special Ed students or math anxiety?</summary>
+        <div class="faq-a"><p>Yes. Estella is NYS licensed in both Math 7–12 and Special Education, with experience supporting IEP students — plans are built around your child&rsquo;s IEP goals where relevant. Math anxiety is welcome here too: the pace slows down, mistakes are treated as information, and confidence is a goal in its own right.</p></div>
+      </details>
+
+      <details>
+        <summary>When should SHSAT prep start?</summary>
+        <div class="faq-a"><p>Earlier is easier than later: most families begin in the spring or summer before the fall test, so there&rsquo;s time to build foundations without cramming. If the test is closer than that, book the free call — Estella will give you an honest read on what&rsquo;s realistic.</p></div>
+      </details>
+
+      <details>
+        <summary>How much are sessions, and are 60 minutes available?</summary>
+        <div class="faq-a"><p>Sessions are <strong>$100–$150 per 45 minutes</strong>, depending on level — Estella will confirm your exact rate on the free call. Longer 60-minute sessions are available too; just ask, and she&rsquo;ll suggest whether 45 or 60 minutes suits your child better.</p></div>
+      </details>
+
+      <details>
+        <summary>What&rsquo;s the cancellation policy?</summary>
+        <div class="faq-a"><p>Please give at least <strong>24 hours&rsquo; notice</strong> to cancel or reschedule. Sessions cancelled with less notice may still count, so if something comes up, a quick message as early as you can is appreciated.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta-band">
+    <h2>Still deciding?</h2>
+    <p>Start with the free 15-minute call. Talk it through with Estella, no obligation — then decide.</p>
+    <a class="btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book my free 15-minute call →</a>
+    <span class="cta-note">Guiding Star Math Academy · 1-on-1 online via video + digital whiteboard</span>
+  </div>
+
+</main>
+
+<footer>
+  Guiding Star Math Academy — Estella Li, NYS licensed Math 7–12 &amp; Special Education · 12+ years in NYC classrooms · AP Statistics facilitator
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('practice-form');
+  var input = document.getElementById('answer');
+  var feedback = document.getElementById('feedback');
+  var hintLine = document.getElementById('hint-line');
+  var hintBtn = document.getElementById('hint-btn');
+  var hintText = document.getElementById('hint-text');
+  var attempts = 0;
+
+  function normalize(raw) {
+    return raw
+      .replace(/[\u2212\u2013\u2014]/g, '-')
+      .replace(/\s+/g, '')
+      .replace(/^x=/i, '');
+  }
+
+  function showFeedback(ok, msg) {
+    feedback.textContent = msg;
+    feedback.className = 'feedback show ' + (ok ? 'ok' : 'retry');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = normalize(input.value);
+    attempts++;
+
+    if (val === '-7') {
+      showFeedback(true, "That's it — distribute the minus first: 4 − x − 2 = 9, so 2 − x = 9 and x = −7. Exactly the move from the lesson above.");
+      hintLine.hidden = true;
+      input.setAttribute('aria-invalid', 'false');
+    } else if (val === '') {
+      showFeedback(false, 'Type a value for x first — for example, −7 would look like the number minus seven.');
+    } else if (val === '7') {
+      showFeedback(false, 'Close — sign matters here! Working it through: 2 − x = 9, so x = −7, not 7. Try again.');
+      hintLine.hidden = false;
+    } else {
+      showFeedback(false, 'Not quite — give it another go. Remember to distribute the minus sign to both terms inside the brackets first.');
+      hintLine.hidden = false;
+    }
+    if (val !== '-7') input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  });
+
+  hintBtn.addEventListener('click', function () {
+    var open = hintText.hidden;
+    hintText.hidden = !open;
+    hintBtn.setAttribute('aria-expanded', String(open));
+    hintBtn.textContent = open ? 'Hide hint' : 'Show a hint';
+  });
+
+  input.addEventListener('input', function () {
+    if (feedback.classList.contains('show')) {
+      feedback.className = 'feedback';
+    }
+  });
+})();
+</script>
+</body>
+</html>

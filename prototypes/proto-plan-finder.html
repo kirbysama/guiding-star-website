@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype B — Find Your Plan | Guiding Star Math Academy</title>
+<meta name="description" content="Interactive rate selector prototype for Guiding Star Math Academy.">
+<style>
+  :root{
+    --teal:#10807f;
+    --teal-dark:#0b6665;
+    --orange:#ee8a11;
+    --orange-dark:#c96f06;
+    --pale:#eef6f5;
+    --dark:#173f3f;
+    --ink:#1e2e2e;
+    --muted:#5b7070;
+    --line:#d7e6e4;
+    --white:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(23,63,63,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--pale);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+
+  .proto-banner{
+    background:var(--dark);
+    color:#fff;
+    text-align:center;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:10px 16px;
+  }
+  .proto-banner span{color:#ffb25e;font-weight:800}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+
+  header.hero{text-align:center;max-width:720px;margin:18px auto 30px}
+  .eyebrow{
+    display:inline-block;background:#fff;color:var(--teal-dark);
+    border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;font-weight:700;padding:6px 14px;margin-bottom:14px;
+  }
+  h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;color:var(--dark);margin:0 0 12px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--teal);border-bottom:4px solid var(--orange)}
+  .sub{font-size:1.08rem;color:var(--muted);margin:0}
+
+  .steps{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:26px 22px 22px;
+  }
+  @media(min-width:720px){.steps{padding:32px 32px 26px}}
+
+  .step-label{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .step-num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:var(--teal);color:#fff;font-weight:800;font-size:.9rem;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .step-label h2{font-size:1.08rem;color:var(--dark);margin:0}
+  .step-label p{margin:0;color:var(--muted);font-size:.9rem}
+  .step{margin-bottom:28px}
+  .step:last-of-type{margin-bottom:0}
+
+  /* Step 1 audience cards */
+  .audience-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.audience-grid{grid-template-columns:repeat(3,1fr)}}
+  .aud-card{
+    text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;transition:border-color .15s,background .15s,transform .12s;width:100%;
+  }
+  .aud-card:hover{border-color:#9fc9c7;transform:translateY(-1px)}
+  .aud-card[aria-pressed="true"]{border-color:var(--teal);background:var(--pale);box-shadow:0 0 0 3px rgba(16,128,127,.15)}
+  .aud-icon{font-size:1.5rem;line-height:1;display:block;margin-bottom:10px}
+  .aud-title{display:block;font-weight:800;color:var(--dark);font-size:1rem;line-height:1.3;margin-bottom:6px}
+  .aud-desc{display:block;color:var(--muted);font-size:.9rem;line-height:1.45}
+  .aud-tag{
+    display:inline-block;margin-top:10px;font-size:.75rem;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--orange-dark);background:#fff3e2;border:1px solid #ffd9a8;
+    border-radius:999px;padding:3px 10px;
+  }
+  .aud-card[aria-pressed="true"] .aud-tag{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  /* Step 2 pills */
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:10px 18px;font-weight:700;color:var(--dark);text-align:center;
+    transition:border-color .15s,background .15s;
+  }
+  .pill small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+  .pill .rate{color:var(--teal-dark)}
+  .pill:hover{border-color:#9fc9c7}
+  .pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(16,128,127,.25)}
+  .pill[aria-pressed="true"] small,.pill[aria-pressed="true"] .rate{color:#d6f2f1}
+
+  /* Step 3 toggle */
+  .toggle{
+    display:flex;background:var(--pale);border:1px solid var(--line);border-radius:999px;
+    padding:4px;gap:4px;max-width:520px;width:100%;
+  }
+  .toggle button{
+    flex:1;border:0;background:transparent;border-radius:999px;padding:11px 14px;
+    font-weight:800;color:var(--muted);transition:background .15s,color .15s;
+  }
+  .toggle button small{display:block;font-weight:600;font-size:.78rem}
+  .toggle button[aria-pressed="true"]{background:var(--dark);color:#fff;box-shadow:0 4px 12px rgba(23,63,63,.25)}
+  .toggle button[aria-pressed="true"] small{color:#ffd9a8}
+  .toggle-note{font-size:.88rem;color:var(--muted);margin:10px 2px 0}
+  .toggle-note strong{color:var(--orange-dark)}
+
+  /* Result panel */
+  .result{
+    margin-top:22px;background:var(--dark);color:#fff;border-radius:20px;
+    padding:24px 22px;display:grid;gap:20px;
+  }
+  @media(min-width:820px){.result{grid-template-columns:1.35fr .85fr;padding:28px 30px}}
+  .result-kicker{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#ffb25e;margin:0 0 8px}
+  .result h3{margin:0 0 8px;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em}
+  .result .focus-line{color:#cfe8e7;margin:0 0 16px;font-size:.98rem}
+  .topics{margin:0;padding-left:20px;color:#e6f3f2}
+  .topics li{margin:5px 0}
+  .topics li::marker{color:var(--orange)}
+  .price-box{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;
+    padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center;
+  }
+  .price-box .per{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#9fd3d2}
+  .price-big{font-size:2.7rem;font-weight:900;line-height:1.05;margin:6px 0 2px}
+  .price-big sup{font-size:1.2rem;vertical-align:super}
+  .price-sub{color:#cfe8e7;font-size:.92rem;margin:0}
+  .price-save{
+    display:none;margin:12px auto 0;background:var(--orange);color:#fff;font-weight:800;
+    border-radius:999px;padding:6px 16px;font-size:.9rem;width:fit-content;
+  }
+  .price-save.show{display:block}
+  .was{text-decoration:line-through;color:#9fd3d2;font-weight:600}
+  .cta{
+    display:inline-block;margin-top:16px;background:var(--orange);color:#fff !important;
+    font-weight:800;text-decoration:none;border-radius:999px;padding:14px 24px;
+    box-shadow:0 8px 20px rgba(238,138,17,.35);transition:background .15s,transform .12s;width:100%;
+  }
+  .cta:hover{background:var(--orange-dark);transform:translateY(-1px)}
+  .cta-sub{font-size:.82rem;color:#9fd3d2;margin:10px 0 0}
+
+  /* Pricing cards */
+  .pricing-head{text-align:center;margin:48px auto 20px;max-width:640px}
+  .pricing-head h2{color:var(--dark);font-size:clamp(1.5rem,4vw,2rem);margin:0 0 8px;letter-spacing:-.02em}
+  .pricing-head p{color:var(--muted);margin:0}
+  .pricing-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.pricing-grid{grid-template-columns:repeat(4,1fr)}}
+  .price-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 18px;position:relative;
+  }
+  .price-card h3{margin:0 0 4px;color:var(--dark);font-size:1.05rem}
+  .price-card .grades{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+  .amount{font-size:2.1rem;font-weight:900;color:var(--teal-dark);line-height:1}
+  .amount span{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .pack-line{font-size:.9rem;color:var(--muted);margin:10px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+  .pack-line strong{color:var(--ink)}
+  .save-badge{color:var(--orange-dark);font-weight:700}
+  .price-card.popular{border:2px solid var(--teal);box-shadow:var(--shadow);background:linear-gradient(180deg,#fff, var(--pale))}
+  .popular-badge{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:var(--orange);color:#fff;font-size:.78rem;font-weight:800;
+    padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(238,138,17,.35);
+  }
+  @media(max-width:479px){.popular-badge{white-space:normal;text-align:center}}
+  .footnote{text-align:center;color:var(--muted);font-size:.92rem;margin:18px 0 0}
+  .footnote strong{color:var(--dark)}
+
+  footer.site{
+    text-align:center;color:var(--muted);font-size:.88rem;margin-top:36px;
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+  footer.site strong{color:var(--dark)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<div class="proto-banner"><span>Prototype B</span> — Find your plan: interactive rate selector</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Guiding Star Math Academy · Estella Li</div>
+    <h1>Find the right fit for <em>your child</em></h1>
+    <p class="sub">Tell us where your child is. We&rsquo;ll show the plan and exact rate — no surprises.</p>
+  </header>
+
+  <main>
+    <section class="steps" aria-label="Plan finder">
+
+      <!-- STEP 1 -->
+      <div class="step">
+        <div class="step-label">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="step1-heading">Where is your child right now?</h2>
+            <p>Pick the closest fit — you can talk through the details on the free consult.</p>
+          </div>
+        </div>
+        <div class="audience-grid" role="group" aria-labelledby="step1-heading">
+          <button type="button" class="aud-card" data-focus="struggling" aria-pressed="true">
+            <span class="aud-icon" aria-hidden="true">🌱</span>
+            <span class="aud-title">Struggling &amp; losing confidence</span>
+            <span class="aud-desc">Gaps feel bigger every week, homework ends in tears, or math anxiety is taking over.</span>
+            <span class="aud-tag">Special Ed · Anxiety-aware support</span>
+          </button>
+          <button type="button" class="aud-card" data-focus="keeping" aria-pressed="false">
+            <span class="aud-icon" aria-hidden="true">📚</span>
+            <span class="aud-title">Keeping up with school math (IM curriculum)</span>
+            <span class="aud-desc">Staying on pace with Illustrative Mathematics in class — and getting ahead before gaps grow.</span>
+            <span class="aud-tag">IM-aligned · School pacing</span>
+          </button>
+          <button type="button" class="aud-card" data-focus="exam" aria-pressed="false">
+            <span class="aud-icon" aria-hidden="true">🎯</span>
+            <span class="aud-title">Preparing for an exam (SHSAT · SAT · ISEE)</span>
+            <span class="aud-desc">A focused plan for the test date: strategy, timed practice, and the math that actually shows up.</span>
+            <span class="aud-tag">SHSAT · SAT · ISEE · SSAT · ACT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step">
+        <div class="step-label">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="step2-heading">What grade level?</h2>
+            <p>All rates are per 45-minute session, 1-on-1 online.</p>
+          </div>
+        </div>
+        <div class="pills" role="group" aria-labelledby="step2-heading">
+          <button type="button" class="pill" data-grade="elementary" aria-pressed="false">
+            Elementary <small>K&ndash;5 · <span class="rate">$100</span>/session</small>
+          </button>
+          <button type="button" class="pill" data-grade="middle" aria-pressed="true">
+            Middle School <small>Grades 6&ndash;8 · <span class="rate">$115</span>/session</small>
+          </button>
+          <button type="button" class="pill" data-grade="high" aria-pressed="false">
+            High School <small>Grades 9&ndash;12 · <span class="rate">$135</span>/session</small>
+          </button>
+          <button type="button" class="pill" data-grade="testprep" aria-pressed="false">
+            Test Prep &amp; AP <small><span class="rate">$150</span>/session</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step">
+        <div class="step-label">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h2 id="step3-heading">Single session, or a 10-session package?</h2>
+            <p>Packages save $10 on every session — $100 total.</p>
+          </div>
+        </div>
+        <div class="toggle" role="group" aria-labelledby="step3-heading">
+          <button type="button" data-pack="single" aria-pressed="true">
+            Single session
+            <small>Pay as you go</small>
+          </button>
+          <button type="button" data-pack="ten" aria-pressed="false">
+            10-session package
+            <small>Save $10 / session</small>
+          </button>
+        </div>
+        <p class="toggle-note" id="toggle-note">Start with one session — no commitment. Switch to a package any time.</p>
+      </div>
+
+      <!-- LIVE RESULT -->
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <div>
+          <p class="result-kicker">Your plan</p>
+          <h3 id="result-title">Confidence-building plan · Middle School</h3>
+          <p class="focus-line" id="result-focus-line">For a student who is struggling &amp; losing confidence — calm, step-by-step repair of gaps.</p>
+          <ul class="topics" id="result-topics"></ul>
+        </div>
+        <div class="price-box">
+          <div class="per" id="price-per-label">Per 45-min session</div>
+          <div class="price-big" id="price-big"><sup>$</sup>115</div>
+          <p class="price-sub" id="price-sub">Single session · Middle School (6&ndash;8)</p>
+          <div class="price-save" id="price-save">$100 saved</div>
+          <a class="cta" id="cta-button" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW" target="_blank" rel="noopener">Book a free 15-min consult</a>
+          <p class="cta-sub">Free 15-minute consult · No obligation</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PRICING -->
+    <div class="pricing-head">
+      <h2>Simple, upfront rates</h2>
+      <p>1-on-1 online tutoring with Estella Li — NYS licensed Math 7&ndash;12 + Special Education, 12+ years in NYC classrooms, Illustrative Mathematics curriculum expert.</p>
+    </div>
+
+    <section class="pricing-grid" aria-label="Pricing">
+      <article class="price-card">
+        <h3>Elementary</h3>
+        <p class="grades">Grades K&ndash;5</p>
+        <div class="amount">$100 <span>/ 45-min session</span></div>
+        <p class="pack-line">10-pack: <strong>$90</strong>/session · $900 total <span class="save-badge">Save $100</span></p>
+      </article>
+
+      <article class="price-card popular">
+        <div class="popular-badge">Most popular: 10-pack saves $100</div>
+        <h3>Middle School</h3>
+        <p class="grades">Grades 6&ndash;8 · IM curriculum</p>
+        <div class="amount">$115 <span>/ 45-min session</span></div>
+        <p class="pack-line">10-pack: <strong>$105</strong>/session · $1,050 total <span class="save-badge">Save $100</span></p>
+      </article>
+
+      <article class="price-card">
+        <h3>High School</h3>
+        <p class="grades">Grades 9&ndash;12</p>
+        <div class="amount">$135 <span>/ 45-min session</span></div>
+        <p class="pack-line">10-pack: <strong>$125</strong>/session · $1,250 total <span class="save-badge">Save $100</span></p>
+      </article>
+
+      <article class="price-card">
+        <h3>Test Prep &amp; AP</h3>
+        <p class="grades">SHSAT · SAT · ACT · ISEE · SSAT · AP Statistics · Regents</p>
+        <div class="amount">$150 <span>/ 45-min session</span></div>
+        <p class="pack-line">10-pack: <strong>$140</strong>/session · $1,400 total <span class="save-badge">Save $100</span></p>
+      </article>
+    </section>
+
+    <p class="footnote"><strong>60-minute sessions available on request · Zelle &amp; Venmo accepted</strong></p>
+
+  </main>
+
+  <footer class="site">
+    <strong>Guiding Star Math Academy</strong> · Estella Li, NYS Licensed Math 7&ndash;12 + Special Education<br>
+    1-on-1 online K&ndash;12 · SHSAT / SAT / ACT / ISEE / SSAT / AP Statistics / Regents prep
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var CALENDAR_URL = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2b5DlEzBxir17YNzBKRV7DraJNKd4j5SS5IbIu4bGcpNlgUeND_r9LMQQb-PWtf1KAKc-TqYyW";
+
+  var RATES = { elementary: 100, middle: 115, high: 135, testprep: 150 };
+  var SAVE_PER_SESSION = 10;
+
+  var GRADE_LABEL = {
+    elementary: "Elementary (K\u20135)",
+    middle: "Middle School (6\u20138)",
+    high: "High School (9\u201312)",
+    testprep: "Test Prep & AP"
+  };
+
+  var FOCUS = {
+    struggling: {
+      planWord: "Confidence-building plan",
+      line: "For a student who is struggling & losing confidence \u2014 calm, step-by-step repair of gaps.",
+      topics: {
+        elementary: [
+          "Number sense & fact fluency \u2014 rebuilt without pressure",
+          "Reading math problems step by step, at your child\u2019s pace",
+          "Special-education-aligned strategies & anxiety-aware coaching"
+        ],
+        middle: [
+          "Fractions, ratios & pre-algebra gaps filled calmly, one step at a time",
+          "IM Grades 6\u20138 topics re-taught at your child\u2019s pace",
+          "Homework support with encouragement, not pressure"
+        ],
+        high: [
+          "Algebra 1 & Geometry foundations rebuilt step by step",
+          "Regents readiness check \u2014 where to start, what to skip",
+          "Study skills + special-education strategies that stick"
+        ],
+        testprep: [
+          "Core math gaps behind the score \u2014 repaired first",
+          "Test-anxiety support with a calm, predictable routine",
+          "A realistic score goal with weekly check-ins"
+        ]
+      }
+    },
+    keeping: {
+      planWord: "School-math support plan",
+      line: "For staying on pace with Illustrative Mathematics (IM) \u2014 and getting ahead before gaps grow.",
+      topics: {
+        elementary: [
+          "IM K\u20135: addition & subtraction strategies, place value",
+          "Fractions foundations aligned with classroom pacing",
+          "Gentle preview of the next unit so class feels familiar"
+        ],
+        middle: [
+          "IM Grades 6\u20138 units aligned with your school\u2019s pacing",
+          "Ratios, proportional reasoning & expressions \u2014 checked weekly",
+          "Small gaps caught early, before they become big ones"
+        ],
+        high: [
+          "Algebra 1, Geometry & Algebra 2 (IM) alongside school",
+          "Preview the next unit before it\u2019s taught in class",
+          "Regents-aligned practice woven into regular sessions"
+        ],
+        testprep: [
+          "AP Statistics: concepts behind the formulas, explained clearly",
+          "School coursework support with exam-level problem solving",
+          "Regular progress checks against AP / Regents benchmarks"
+        ]
+      }
+    },
+    exam: {
+      planWord: "Exam-prep plan",
+      line: "For a target test date \u2014 strategy, timed practice, and the math that actually shows up.",
+      topics: {
+        elementary: [
+          "ISEE / SHSAT-entry foundations: number sense & word problems",
+          "Test strategy taught in small, manageable steps",
+          "Timed practice that builds stamina without overwhelm"
+        ],
+        middle: [
+          "SHSAT strategy & timed sections, plus ISEE middle-level math",
+          "Word problems, ratios & arithmetic fluency under time",
+          "Practice tests with a clear plan for the next step"
+        ],
+        high: [
+          "SAT / ACT math strategy: what to solve, what to skip",
+          "Algebra & geometry focus for the sections that count most",
+          "Timed sections + review of every missed problem type"
+        ],
+        testprep: [
+          "SHSAT \u00b7 SAT \u00b7 ACT \u00b7 ISEE \u00b7 SSAT \u2014 a plan built around your test date",
+          "AP Statistics \u00b7 Regents intensives available",
+          "Timed practice, full-review sessions & a week-by-week schedule"
+        ]
+      }
+    }
+  };
+
+  var state = { focus: "struggling", grade: "middle", pack: "single" };
+
+  var resultTitle = document.getElementById("result-title");
+  var resultFocusLine = document.getElementById("result-focus-line");
+  var resultTopics = document.getElementById("result-topics");
+  var pricePerLabel = document.getElementById("price-per-label");
+  var priceBig = document.getElementById("price-big");
+  var priceSub = document.getElementById("price-sub");
+  var priceSave = document.getElementById("price-save");
+  var ctaButton = document.getElementById("cta-button");
+  var toggleNote = document.getElementById("toggle-note");
+
+  function ctaText() {
+    if (state.focus !== "exam") return "Book a free 15-min consult";
+    if (state.grade === "elementary") return "Book a free 15-min ISEE consult";
+    if (state.grade === "middle") return "Book a free 15-min SHSAT consult";
+    if (state.grade === "high") return "Book a free 15-min SAT consult";
+    return "Book a free 15-min test-prep consult";
+  }
+
+  function render() {
+    var base = RATES[state.grade];
+    var isPack = state.pack === "ten";
+    var perSession = isPack ? base - SAVE_PER_SESSION : base;
+    var focus = FOCUS[state.focus];
+    var gradeLabel = GRADE_LABEL[state.grade];
+
+    resultTitle.textContent = focus.planWord + " \u00b7 " + gradeLabel;
+    resultFocusLine.textContent = focus.line;
+
+    resultTopics.innerHTML = "";
+    focus.topics[state.grade].forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      resultTopics.appendChild(li);
+    });
+
+    if (isPack) {
+      var total = perSession * 10;
+      pricePerLabel.textContent = "Per session \u00b7 10-session package";
+      priceBig.innerHTML = "<sup>$</sup>" + perSession;
+      priceSub.innerHTML =
+        "10 sessions \u00d7 $" + perSession + " = <strong>$" + total.toLocaleString() + "</strong> total" +
+        " <span class=\"was\">$" + (base * 10).toLocaleString() + "</span><br>45-min sessions";
+      priceSave.textContent = "$100 saved on the package";
+      priceSave.classList.add("show");
+      toggleNote.innerHTML = "Package applied: <strong>save $10/session ($100 total)</strong> \u2014 " + (base * 10).toLocaleString() + " \u2192 $" + total.toLocaleString() + ".";
+    } else {
+      pricePerLabel.textContent = "Per 45-min session";
+      priceBig.innerHTML = "<sup>$</sup>" + perSession;
+      priceSub.textContent = "Single session \u00b7 " + gradeLabel;
+      priceSave.classList.remove("show");
+      toggleNote.innerHTML = "Start with one session \u2014 no commitment. Switch to a <strong>10-pack and save $10/session ($100 total)</strong> any time.";
+    }
+
+    ctaButton.textContent = ctaText();
+    ctaButton.href = CALENDAR_URL;
+  }
+
+  function wire(selector, key) {
+    var buttons = document.querySelectorAll(selector);
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state[key] = btn.dataset.focus || btn.dataset.grade || btn.dataset.pack;
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        render();
+      });
+    });
+  }
+
+  wire("[data-focus]", "focus");
+  wire("[data-grade]", "grade");
+  wire("[data-pack]", "pack");
+
+  render();
+})();
+</script>
+</body>
+</html>
