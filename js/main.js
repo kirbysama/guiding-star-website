@@ -195,7 +195,7 @@
         if (timer) clearTimeout(timer);
         restoreBtn();
         if (note) {
-          note.textContent = "Got it \u2014 thanks, " + (data.first_name || "") + ". Estella replies within 24 hours.";
+          note.textContent = "Thanks, " + (data.first_name || "") + " \u2014 I'll follow up within 24\u201328 hours.";
           note.classList.add("show");
         }
         form.reset();
