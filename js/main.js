@@ -54,26 +54,26 @@
 
   /* Gallery slideshow — same 20 images, in the same order, as the Wix site */
   var slides = [
-    ["img/gallery/01.jpg", "Student Thank You Message"],
-    ["img/gallery/02.jpg", "NYCDOE Principal's Big Apple Award Recommendation Letter"],
-    ["img/gallery/03.jpg", "Zackariya Mom's Big Apple Award Recommendation Letter"],
-    ["img/gallery/04.jpg", "Notes from Students"],
-    ["img/gallery/05.jpg", "Notes from Students"],
-    ["img/gallery/06.jpg", "Notes from Students"],
-    ["img/gallery/07.jpg", "Notes from Students"],
-    ["img/gallery/08.jpg", "Notes from Students"],
-    ["img/gallery/09.jpg", "Notes from Students"],
-    ["img/gallery/10.jpg", "Letter from a Student"],
-    ["img/gallery/11.jpg", "Notes from Students"],
-    ["img/gallery/12.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/13.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/14.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/15.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/16.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/17.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/18.jpg", "Teacher Thank You Note from Classroom Visit"],
-    ["img/gallery/19.jpg", "Student Whiteboard Thank You Notes"],
-    ["img/gallery/20.jpg", "Appreciation Flowers from Students"]
+    ["img/gallery/01.webp", "Student Thank You Message"],
+    ["img/gallery/02.webp", "NYCDOE Principal's Big Apple Award Recommendation Letter"],
+    ["img/gallery/03.webp", "Zackariya Mom's Big Apple Award Recommendation Letter"],
+    ["img/gallery/04.webp", "Notes from Students"],
+    ["img/gallery/05.webp", "Notes from Students"],
+    ["img/gallery/06.webp", "Notes from Students"],
+    ["img/gallery/07.webp", "Notes from Students"],
+    ["img/gallery/08.webp", "Notes from Students"],
+    ["img/gallery/09.webp", "Notes from Students"],
+    ["img/gallery/10.webp", "Letter from a Student"],
+    ["img/gallery/11.webp", "Notes from Students"],
+    ["img/gallery/12.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/13.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/14.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/15.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/16.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/17.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/18.webp", "Teacher Thank You Note from Classroom Visit"],
+    ["img/gallery/19.webp", "Student Whiteboard Thank You Notes"],
+    ["img/gallery/20.webp", "Appreciation Flowers from Students"]
   ];
   var stage = document.getElementById("galleryStage");
   var gImg = document.getElementById("galleryImg");
