@@ -162,7 +162,7 @@
       body.append("Subject Area/Focus", data.subject || "");
       body.append("Email", data.email || "");
       body.append("email", data.email || "");
-      body.append("Phone", data.phone || "");
+      body.append("Phone", data.phone ? (data.phone_country_code || "+1") + " " + data.phone : "");
       body.append("Preferred days & times", data.preferred_days_times || "");
       body.append("Anything else?", data.anything_else || "");
       if (honey && honey.checked) body.append("botcheck", "on");

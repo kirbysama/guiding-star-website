@@ -248,6 +248,12 @@ a{text-decoration:none;color:inherit}
 .phone-wrap input{border:0;height:100%;background:transparent;padding:4px 0}
 .phone-globe{display:flex;align-items:center;gap:2px;color:#111;flex:none}
 .phone-globe svg{width:20px;height:20px}
+.phone-wrap .phone-code{
+  flex:none;width:68px;height:100%;border:0;border-right:1px solid var(--border-soft);border-radius:0;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238c2a1d' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;
+  font-family:"Work Sans",sans-serif;font-weight:300;font-size:16px;color:var(--maroon);
+  padding:0 14px 0 2px;appearance:none;-webkit-appearance:none;cursor:pointer;outline:none;
+}
 .btn-submit{
   width:100%;height:48px;border:1px solid var(--orange);background:rgba(238,138,17,.9);
   font-family:"Work Sans",sans-serif;font-weight:600;font-size:20px;color:var(--teal);
@@ -839,6 +845,7 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .svc-includes li{font-size:5vw}
   .form-line .phone-wrap input{border:0}
   .phone-wrap input{flex:1;min-width:0;width:auto;height:100%;background:transparent}
+  .phone-wrap .phone-code{border:0;border-right:1px solid var(--teal);height:100%;font-size:4.6vw;width:18vw;min-width:64px;background-position:right 1vw center}
 }
 
 /* Tablet zone (641–860px): cap vw-scaled type at phone-large sizes */
@@ -870,6 +877,7 @@ a.pay-dest:hover{background:#fdeeda;color:var(--teal-dark)}
   .booking-form h2{font-size:21px}
   .field label{font-size:20px}
   .field input,.field select,.field textarea{font-size:20px}
+  .phone-wrap .phone-code{font-size:20px;width:76px}
   .field input,.field select,.phone-wrap{height:44px}
   .field textarea{height:120px}
   .btn-submit{font-size:21px;height:54px}

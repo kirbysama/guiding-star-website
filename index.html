@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Guiding Star Math Academy">
 <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -254,10 +254,25 @@
               <div class="field full">
                 <label for="bk-phone">Phone</label>
                 <div class="phone-wrap">
-                  <span class="phone-globe" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
-                    <svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
-                  </span>
+                  <select class="phone-code" id="bk-phone-code" name="phone_country_code" aria-label="Country code">
+                    <option value="+1" selected>+1</option>
+                    <option value="+44">+44</option>
+                    <option value="+61">+61</option>
+                    <option value="+64">+64</option>
+                    <option value="+33">+33</option>
+                    <option value="+49">+49</option>
+                    <option value="+39">+39</option>
+                    <option value="+34">+34</option>
+                    <option value="+52">+52</option>
+                    <option value="+55">+55</option>
+                    <option value="+234">+234</option>
+                    <option value="+91">+91</option>
+                    <option value="+86">+86</option>
+                    <option value="+81">+81</option>
+                    <option value="+82">+82</option>
+                    <option value="+971">+971</option>
+                    <option value="+972">+972</option>
+                  </select>
                   <input id="bk-phone" name="phone" type="tel" autocomplete="tel">
                 </div>
               </div>
@@ -313,6 +328,6 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
