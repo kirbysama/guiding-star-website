@@ -123,9 +123,12 @@
     });
   }
 
-  /* Forms: validate, then hand off to the visitor's email app addressed to Estella.
-     (Static hosting has no server inbox; swap the mailto for a form service endpoint
-     later if a silent submission inbox is wanted — see README.) */
+  /* Forms: validate, then send quietly to Estella's inbox via Web3Forms
+     (a form-mailbox service for static sites \u2014 see README). The visitor's
+     own email app is never opened. If sending fails, show direct contacts
+     and keep the visitor's typed details in place. */
+  var WEB3FORMS_KEY = "ff82d520-b6d7-474c-8f52-cdaabbed1c9c"; // Estella's free Web3Forms access key (public by design; see README)
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
   document.querySelectorAll("form.form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -148,23 +151,58 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       var name = ((data.first_name || "") + " " + (data.last_name || "")).trim();
-      var lines = [
-        "First name: " + (data.first_name || ""),
-        "Last name: " + (data.last_name || ""),
-        "Grade/Level: " + (data.grade_level || ""),
-        "Subject Area/Focus: " + (data.subject || ""),
-        "Email: " + (data.email || ""),
-        "Phone: " + (data.phone || ""),
-        "Preferred days & times: " + (data.preferred_days_times || ""),
-        "Anything else? " + (data.anything_else || "")
-      ];
-      var subject = encodeURIComponent("Consultation request — " + name);
-      var body = encodeURIComponent(lines.join("\n"));
-      if (note) {
-        note.textContent = "Opening your email app to send this to estella.guidingstar@gmail.com…";
-        note.classList.add("show");
+      var isBooking = form.classList.contains("form-booking");
+      var honey = form.querySelector('input[name="botcheck"]');
+      var body = new FormData();
+      body.append("access_key", WEB3FORMS_KEY);
+      body.append("subject", (isBooking ? "Consultation request \u2014 " : "Website message \u2014 ") + name);
+      body.append("First name", data.first_name || "");
+      body.append("Last name", data.last_name || "");
+      body.append("Grade/Level", data.grade_level || "");
+      body.append("Subject Area/Focus", data.subject || "");
+      body.append("Email", data.email || "");
+      body.append("email", data.email || "");
+      body.append("Phone", data.phone || "");
+      body.append("Preferred days & times", data.preferred_days_times || "");
+      body.append("Anything else?", data.anything_else || "");
+      if (honey && honey.checked) body.append("botcheck", "on");
+      var btn = form.querySelector(".btn-submit");
+      var btnText = btn ? btn.textContent : "";
+      function restoreBtn() {
+        if (btn) { btn.disabled = false; btn.textContent = btnText; }
       }
-      window.location.href = "mailto:estella.guidingstar@gmail.com?subject=" + subject + "&body=" + body;
+      function showError() {
+        restoreBtn();
+        if (note) {
+          note.textContent = "Sorry, sending didn't work. Please email estella.guidingstar@gmail.com or call (646) 653\u20133343 \u2014 your details above are still here for you to copy.";
+          note.classList.add("show");
+        }
+      }
+      if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      if (note) { note.textContent = "Sending\u2026"; note.classList.add("show"); }
+      var controller = ("AbortController" in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      // Plain form-encoded post (no pre-flight permission check) with an
+      // opaque reply we cannot read; the key itself is verified separately
+      // before publishing (see README). A resolved send counts as success;
+      // only a network failure lands in catch -> fallback message.
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: body,
+        mode: "no-cors",
+        signal: controller ? controller.signal : undefined
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+        restoreBtn();
+        if (note) {
+          note.textContent = "Got it \u2014 thanks, " + (data.first_name || "") + ". Estella replies within 24 hours.";
+          note.classList.add("show");
+        }
+        form.reset();
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        showError();
+      });
     });
   });
 })();

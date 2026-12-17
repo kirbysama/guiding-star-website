@@ -41,15 +41,28 @@ python -m http.server 8000
 
 ## Forms
 
-The two forms (home-page booking form and contact form) submit by opening the
-visitor's email app with a pre-filled message to
-`estella.guidingstar@gmail.com` — that works on any static host with nothing
-to configure. The logic is at the bottom of [js/main.js](js/main.js).
+The two forms (home-page booking form and contact form) send quietly to
+`estella.guidingstar@gmail.com` through Web3Forms, a free form-mailbox
+service for static sites: the JavaScript submit handler in [js/main.js](js/main.js)
+POSTs the fields as a plain form-encoded body (no JSON pre-flight, which
+some networks' bot walls reject) to `https://api.web3forms.com/submit` with
+Estella's `access_key` and shows an inline confirmation. The reply is opaque
+to the page, so the key is verified with a direct test call before publishing
+(see below) rather than trusted blindly. The visitor's own email app is
+never opened; if sending fails, the note shows Estella's email and phone as a
+fallback and leaves the visitor's typed details in place. A hidden `botcheck`
+checkbox in each form is a spam trap for bots. (FormSubmit was tried first and
+abandoned on 2026-12-16: its bot wall hung browser submissions from this
+network even after activation, so real visitors would have seen failures.)
 
-If a silent inbox is preferred later (visitor never sees their email app),
-swap the `mailto:` hand-off for a free form endpoint such as FormSubmit or
-Formspree: change each `<form>` tag to post to that URL and remove the
-JavaScript submit handler.
+Getting Estella's key (one-time): she enters `estella.guidingstar@gmail.com`
+at <https://web3forms.com> and Web3Forms emails her a free access key — no
+account password to manage. Paste that key into `WEB3FORMS_KEY` at the top of
+the form handler in `js/main.js`, replacing the placeholder, then submit a
+test message and confirm it arrives. The key is public by design (it only
+delivers form mail to Estella's inbox; it cannot read it) and can be rotated
+from Web3Forms if ever abused. To point the forms at a different inbox, sign
+up with that address at Web3Forms and swap in the new key.
 
 "Book a Call" buttons link to Estella's existing Google Calendar booking page,
 unchanged from the Wix site.
